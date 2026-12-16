@@ -1,4 +1,4 @@
-/* 표지 인트로 (약 6초, PC/휴대폰 같음 — 2026-12-17) — 반복 재생
+/* 표지 인트로 (4초, PC/휴대폰 같음 — 2026-12-17) — 반복 재생
    혼돈(BRAND / VISUAL / DESIGN) → 세 단어 Signal 색 → 합쳐져 SEEN → 앞에 WE MAKE IT → 마침표
    첫 재생 끝에 메뉴/아래 글이 나타나고, 끝 화면을 HOLD초 보여 준 뒤 다시 처음부터 돈다(메뉴/아래 글은 그대로).
    첫 재생 중 클릭/스크롤/키를 누르면 바로 끝 화면. 표지가 화면 밖이면 다음 재생을 미룬다. 기획: 인트로_기획.md v2 */
@@ -132,7 +132,7 @@
 
     tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => finish(first) });
     // 2026-12-17: 혼돈 1초 더(C), 세 단어 모인 뒤 0.5초 더(H1), SEEN 뒤 0.5초 더(H2). 움직임 속도는 그대로
-    const C = 1, H1 = 0.5, H2 = 0.5;
+    const C = 0, H1 = 0, H2 = 0; // 2026-12-17 대표님: 루즈해서 기존 4초로 되돌림
     const counter = { v: 0 };
     if (first) tl.to('#hxGrid i', { scaleY: 1, duration: 0.5, stagger: 0.025, ease: 'power2.out' }, 0);
     tl.to(counter, { v: 100, duration: 2.3 + C + H1, ease: 'none',
