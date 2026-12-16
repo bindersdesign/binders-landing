@@ -232,3 +232,19 @@ form.addEventListener('submit', async e => {
     setStatus('전송에 실패했습니다. 잠시 후 다시 시도하시거나 ' + INQUIRY_TO + ' 로 보내 주세요.', 'err');
   } finally { btn.disabled = false; }
 });
+
+// 2026-12-17: 모바일/태블릿 세 줄 메뉴
+(() => {
+  const btn = document.getElementById('burger'), nav = document.getElementById('mnav');
+  if (!btn || !nav) return;
+  const set = open => {
+    nav.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  };
+  btn.addEventListener('click', () => set(nav.hidden));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) set(false); });
+  matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();

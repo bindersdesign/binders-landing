@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 <script>(function(d){d.classList.add('js');try{if(!/[?&]nointro\b/.test(location.search)&&!/#./.test(location.hash)){d.classList.add('hx-play');setTimeout(function(){d.classList.remove('hx-play')},7000)}}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {
@@ -94,8 +94,19 @@
       <a href="#process">Process</a>
     </nav>
     <a class="cta-top" href="#contact">문의하기<span aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
+  <div class="mnav-in">
+    <a href="#about"><span>01</span>About Us</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#service"><span>03</span>Service</a>
+    <a href="#note"><span>04</span>Binding Note</a>
+    <a href="#process"><span>05</span>Process</a>
+    <a class="mnav-cta" href="#contact">문의하기<span aria-hidden="true">→</span></a>
+  </div>
+</nav>
 
 <main>
 
@@ -124,9 +135,13 @@
     <h2 class="ab-title">Your Brand<br>Deserves <br class="m-br">to Be <em>Seen.</em></h2>
     <div class="ab-row">
       <p class="ab-sub">브랜드의 가치가<br>온전히 드러나도록</p>
-      <div class="ab-body">
+      <div class="ab-body ab-pc">
         <p>가치는 분명한데, <br class="m-br">그만큼 보여 주지 못하는 <br class="m-br">브랜드가 있습니다. <br>우리는 그 가치가 고객의 눈에 <br class="m-br">닿게 하기 위해 디자인을 합니다.</p>
         <p>브랜드가 고객에게 가는 길을 <br class="m-br">처음부터 함께 걷고, <br>어느 자리에서 만나도 <br class="m-br">같은 브랜드로 느껴지도록 <br>톤이 흔들리지 않게 지킵니다. <br>오래 곁에 두는 디자인 파트너, <br class="m-br">바인더스입니다.</p>
+      </div>
+      <div class="ab-body ab-m">
+        <p>가치는 분명한데,<br>그만큼 보여주지 못하는 브랜드가 있습니다.<br>우리는 그 가치가 고객의 눈에 닿게 하기 위해<br>디자인을 하고 있습니다.</p>
+        <p>브랜드가 고객에게 가는 길을 처음부터 함께 걷고,<br>어느 자리에서 만나도 같은 브랜드로 느껴지도록<br>톤이 흔들리지 않게 지킵니다<br>오래 곁에 두는 디자인 파트너, 바인더스입니다.</p>
       </div>
     </div>
   </div>
@@ -463,6 +478,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="intro.js?v=11"></script>
-<script src="main.js?v=22"></script>
+<script src="main.js?v=23"></script>
 </body>
 </html>

@@ -577,3 +577,32 @@ body.lb-open{overflow:hidden}
 /* 2026-12-17: 표지 000→100 카운터 없앰, 모바일 우하단은 BINDERS만 */
 .hx-counter,.hx-play .hx-counter,.hx-run .hx-counter{display:none!important}
 @media (max-width:720px){.hx-yr{display:none}}
+
+/* 2026-12-17: 모바일/태블릿 세 줄 메뉴 */
+.burger{display:none;width:40px;height:40px;position:relative;margin-right:-8px}
+.burger i{position:absolute;left:9px;right:9px;height:1.5px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19.25px}.burger i:nth-child(3){top:25.5px}
+.head{color:#0B0B0B}.head.on-dark{color:#EDEDED}
+.mnav{position:fixed;inset:0;z-index:99;background:#0B0B0B;color:#EDEDED;padding:calc(60px + 40px) var(--pad) 40px;overflow-y:auto}
+.mnav[hidden]{display:none}
+.mnav-in{display:flex;flex-direction:column;border-top:1px solid rgba(237,237,237,.2)}
+.mnav-in a{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid rgba(237,237,237,.2);font-family:"Mona Sans",sans-serif;font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-0.03em}
+.mnav-in a span{font-size:13px;color:rgba(237,237,237,.5);min-width:22px}
+.mnav-in a.mnav-cta{margin-top:32px;justify-content:space-between;border:1.5px solid rgba(237,237,237,.45);padding:16px 20px;font-family:inherit;font-size:18px;font-weight:700}
+.mnav-in a.mnav-cta span{color:inherit;font-size:18px;min-width:0}
+.menu-open{overflow:hidden}
+.menu-open .head{transform:none!important;background:#0B0B0B!important;border-bottom-color:rgba(237,237,237,.12)!important;color:#EDEDED}
+.menu-open .head .wm{color:#EDEDED}
+.menu-open .head .cta-top{visibility:hidden}
+.menu-open .burger i:nth-child(1){transform:translateY(6.25px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){opacity:0}
+.menu-open .burger i:nth-child(3){transform:translateY(-6.25px) rotate(-45deg)}
+.menu-open .dock{display:none!important}
+@media (max-width:1100px){.burger{display:block}}
+@media (max-width:720px){
+  .cta-top{display:none}
+  .head .wm{font-size:22.5px}
+}
+.ab-m{display:none}
+@media (max-width:720px){.ab-pc{display:none}.ab-m{display:block}}
+@media (max-width:720px){.ab-m{font-size:min(17px,4.7vw)}}
