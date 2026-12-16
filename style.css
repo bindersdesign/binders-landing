@@ -556,3 +556,20 @@ body.lb-open{overflow:hidden}
 .hx-arrow{color:rgba(237,237,237,.7)}
 @keyframes hxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media (max-width:720px){.head .wm{font-size:25px}.hx-arrow svg{width:15px;height:12px}}
+
+/* ───── About us (2026-12-17 확정, 피그마 B2) ───── */
+.about{background:#F7F7F7;color:#1A1A1A;padding:clamp(72px,9.9vw,142px) 0 clamp(80px,8.6vw,124px)}
+.ab-wrap{max-width:calc(1180px + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.ab-meta{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #1A1A1A;padding-top:26px;font-size:15px;font-weight:500;letter-spacing:-0.03em;line-height:1.2}
+.ab-title{font-family:"Mona Sans",sans-serif;font-weight:600;font-size:clamp(38px,6.12vw,88px);line-height:1;letter-spacing:-0.04em;margin-top:clamp(56px,5.4vw,78px);text-wrap:wrap}
+.ab-title em{color:#F42F1C}
+.ab-row{display:grid;grid-template-columns:minmax(0,572fr) minmax(0,608fr);border-top:1px solid #DEDEDE;margin-top:clamp(32px,3vw,43px);padding-top:clamp(36px,3.5vw,50px)}
+.ab-sub{font-size:clamp(26px,2.78vw,40px);font-weight:700;line-height:1.4;letter-spacing:-0.03em;color:#737373}
+.ab-body{font-size:clamp(17px,1.39vw,20px);line-height:1.8;letter-spacing:-0.03em;padding-top:4px}
+.ab-body p+p{margin-top:21px}
+@media (max-width:900px){
+  .ab-row{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:560px){
+  .ab-meta{font-size:13px;padding-top:18px}
+}
