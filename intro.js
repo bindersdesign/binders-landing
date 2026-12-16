@@ -122,11 +122,12 @@
   }
 
   function run(first) {
-    buildRows();
+    // 2026-12-17: 혼돈 층을 먼저 보이게 한 뒤 줄을 만든다(숨긴 채로 만들면 폭이 0으로 재져 VISUAL 줄 왼쪽이 비었음)
     gsap.set([seen, dot, words], { clearProps: 'all' });
     hero.classList.remove('hx-stage-on');
     hero.classList.add('hx-run');
     chaos.style.display = '';
+    buildRows();
     gsap.set(counterEl, { opacity: 1 });
     counterEl.textContent = '000';
 

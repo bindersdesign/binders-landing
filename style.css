@@ -573,3 +573,7 @@ body.lb-open{overflow:hidden}
 @media (max-width:560px){
   .ab-meta{font-size:13px;padding-top:18px}
 }
+
+/* 2026-12-17: 표지 000→100 카운터 없앰, 모바일 우하단은 BINDERS만 */
+.hx-counter,.hx-play .hx-counter,.hx-run .hx-counter{display:none!important}
+@media (max-width:720px){.hx-yr{display:none}}
