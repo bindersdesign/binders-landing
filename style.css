@@ -498,3 +498,11 @@ body.lb-open{overflow:hidden}
 .head.on-dark .cta-top{background:transparent;border-color:rgba(237,237,237,.45);color:#EDEDED}
 .head.on-dark .cta-top:hover{border-color:#EDEDED;background:rgba(237,237,237,.06)}
 @media (max-width:720px){.wm{font-size:21px}}
+
+/* 반복 재생 중 상태 (2026-12-17) */
+.hx-run .hx-chaos{display:flex}
+.hx-run .hx-counter{display:block}
+.hx-run .hx-stage{visibility:hidden}
+.hx-run.hx-stage-on .hx-stage{visibility:visible}
+.hx-run .hx-w>b{transform:translateY(110%)}
+.hx-run .hx-dot{transform:scale(0)}

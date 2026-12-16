@@ -1,19 +1,18 @@
-/* 표지 인트로 (4초, 휴대폰 3초)
-   혼돈(BRAND / VISUAL / DESIGN) → 세 단어 Signal 색 → 합쳐져 SEEN → 앞에 WE MAKE IT → 마침표 → 메뉴/아래 글 등장
-   클릭/스크롤/키를 누르면 바로 끝 화면. 기획: 인트로_기획.md v2 */
+/* 표지 인트로 (4초, 휴대폰 3초) — 반복 재생
+   혼돈(BRAND / VISUAL / DESIGN) → 세 단어 Signal 색 → 합쳐져 SEEN → 앞에 WE MAKE IT → 마침표
+   첫 재생 끝에 메뉴/아래 글이 나타나고, 끝 화면을 HOLD초 보여 준 뒤 다시 처음부터 돈다(메뉴/아래 글은 그대로).
+   첫 재생 중 클릭/스크롤/키를 누르면 바로 끝 화면. 표지가 화면 밖이면 다음 재생을 미룬다. 기획: 인트로_기획.md v2 */
 (async () => {
   const root = document.documentElement;
   const $ = s => document.querySelector(s);
   const hero = $('#hero'), line = $('#hxLine');
   if (!hero || !line) return;
   const mobile = matchMedia('(max-width:720px)').matches;
-  const play = root.classList.contains('hx-play') && window.gsap;
+  const HOLD = 4000;
 
-  // 격자선
   const cols = mobile ? 6 : 12;
   for (let i = 0; i < cols; i++) $('#hxGrid').appendChild(document.createElement('i'));
 
-  // 문장 크기: 화면 폭에 맞춤
   function fit() {
     line.style.setProperty('--hs', '100px');
     const target = innerWidth * (mobile ? 0.66 : 0.58);
@@ -24,36 +23,40 @@
   fit();
   addEventListener('resize', fit);
 
-  const done = () => {
-    root.classList.remove('hx-play');
-    $('#hxChaos').style.display = 'none';
-    $('#hxBars').style.display = 'none';
-  };
-  if (!play) { done(); return; }
+  if (!window.gsap) { root.classList.remove('hx-play'); return; }
+  gsap.ticker.lagSmoothing(0);
 
-  // 혼돈 줄
+  const chaos = $('#hxChaos'), barsBox = $('#hxBars'), counterEl = $('#hxCounter');
+  const seen = $('#hxSeen'), dot = $('#hxDot'), head = $('.head'), foot = $('.hx-foot');
+  const words = gsap.utils.toArray('.hx-w>b');
+  const SIG = '#F42F1C';
   const hr = () => hero.getBoundingClientRect();
   const fs = Math.min(innerHeight * (mobile ? 0.085 : 0.1), innerWidth * (mobile ? 0.13 : 0.085));
   hero.style.setProperty('--fs', fs + 'px');
-  const rows = ['BRAND', 'VISUAL', 'DESIGN'].map((word, r) => {
-    const row = document.createElement('div'); row.className = 'hx-row';
-    const track = document.createElement('div'); track.className = 'hx-track';
-    const spans = [];
-    for (let k = 0; k < 16; k++) {
-      const s = document.createElement('span'); s.textContent = word;
-      if (k % 3 === 1) s.classList.add('dim');
-      track.appendChild(s); spans.push(s);
-    }
-    row.appendChild(track); $('#hxChaos').appendChild(row);
-    return { row, track, spans, dir: r % 2 ? 1 : -1, speed: (r === 1 ? 1.25 : 0.9) * innerWidth * 0.55, x0: 0, x: 0 };
-  });
-  rows.forEach((o, r) => { const w = o.track.scrollWidth; o.x0 = o.dir > 0 ? -w * 0.55 : -w * 0.15 - r * 120; });
 
   const bars = Array.from({ length: mobile ? 3 : 5 }, () => {
-    const b = document.createElement('div'); b.className = 'hx-bar'; $('#hxBars').appendChild(b); return b;
+    const b = document.createElement('div'); b.className = 'hx-bar'; barsBox.appendChild(b); return b;
   });
 
-  let running = false, t0 = 0, lastFx = 0;
+  let rows = [], picked = [], running = false, t0 = 0, lastFx = 0, tl = null;
+
+  function buildRows() {
+    chaos.innerHTML = '';
+    rows = ['BRAND', 'VISUAL', 'DESIGN'].map((word, r) => {
+      const row = document.createElement('div'); row.className = 'hx-row';
+      const track = document.createElement('div'); track.className = 'hx-track';
+      const spans = [];
+      for (let k = 0; k < 16; k++) {
+        const s = document.createElement('span'); s.textContent = word;
+        if (k % 3 === 1) s.classList.add('dim');
+        track.appendChild(s); spans.push(s);
+      }
+      row.appendChild(track); chaos.appendChild(row);
+      return { row, track, spans, dir: r % 2 ? 1 : -1, speed: (r === 1 ? 1.25 : 0.9) * innerWidth * 0.55, x0: 0, x: 0 };
+    });
+    rows.forEach((o, r) => { const w = o.track.scrollWidth; o.x0 = o.dir > 0 ? -w * 0.55 : -w * 0.15 - r * 120; o.x = o.x0; o.track.style.transform = `translateX(${o.x0}px)`; });
+  }
+
   function loop(now) {
     if (!running) return;
     const t = (now - t0) / 1000;
@@ -86,12 +89,6 @@
     bars.forEach(b => b.style.display = 'none');
     rows.forEach(o => o.spans.forEach(s => { s.style.fontVariationSettings = '"wdth" 100'; }));
   }
-
-  const seen = $('#hxSeen'), dot = $('#hxDot');
-  const words = gsap.utils.toArray('.hx-w>b');
-  const SIG = '#F42F1C';
-  let picked = [];
-
   function lock() {
     stopChaos();
     const cx = innerWidth / 2;
@@ -124,43 +121,82 @@
     return { x: innerWidth / 2 - (r.left + r.width / 2), y: h.top + h.height / 2 - (r.top + r.height / 2) };
   }
 
-  const head = $('.head'), foot = $('.hx-foot');
-  gsap.ticker.lagSmoothing(0);
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: finish });
-  if (mobile) tl.timeScale(4 / 3);
-  const counter = { v: 0 };
+  function run(first) {
+    buildRows();
+    gsap.set([seen, dot, words], { clearProps: 'all' });
+    hero.classList.remove('hx-stage-on');
+    hero.classList.add('hx-run');
+    chaos.style.display = '';
+    gsap.set(counterEl, { opacity: 1 });
+    counterEl.textContent = '000';
 
-  tl.to('#hxGrid i', { scaleY: 1, duration: 0.5, stagger: 0.025, ease: 'power2.out' }, 0);
-  tl.to(counter, { v: 100, duration: 2.3, ease: 'none',
-    onUpdate: () => { $('#hxCounter').textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0);
-  tl.add(() => { t0 = performance.now(); running = true; requestAnimationFrame(loop); }, 0.3);
-  tl.from('#hxChaos', { opacity: 0, duration: 0.15, ease: 'none' }, 0.3);
-  tl.add(lock, 1.3);
-  tl.add(squeeze, 1.8);
-  tl.add(() => {
-    $('#hxChaos').style.display = 'none';
-    hero.classList.add('hx-stage-on');
-    const d = placeSeen();
-    gsap.set(seen, { x: d.x, y: d.y, scaleX: 0.04 });
-  }, 2.12);
-  tl.to(seen, { scaleX: 1, duration: 0.3 }, 2.13);
-  tl.to('#hxCounter', { opacity: 0, duration: 0.3, ease: 'none' }, 2.2);
-  tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3);
-  tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5);
-  tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1);
-  tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
-  tl.fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 3.5);
+    tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => finish(first) });
+    if (mobile) tl.timeScale(4 / 3);
+    const counter = { v: 0 };
+    if (first) tl.to('#hxGrid i', { scaleY: 1, duration: 0.5, stagger: 0.025, ease: 'power2.out' }, 0);
+    tl.to(counter, { v: 100, duration: 2.3, ease: 'none',
+      onUpdate: () => { counterEl.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0);
+    tl.add(() => { t0 = performance.now(); running = true; requestAnimationFrame(loop); }, first ? 0.3 : 0.05);
+    tl.fromTo(chaos, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, first ? 0.3 : 0.05);
+    tl.add(lock, 1.3);
+    tl.add(squeeze, 1.8);
+    tl.add(() => {
+      chaos.style.display = 'none';
+      hero.classList.add('hx-stage-on');
+      const d = placeSeen();
+      gsap.set(seen, { x: d.x, y: d.y, scaleX: 0.04 });
+    }, 2.12);
+    tl.to(seen, { scaleX: 1, duration: 0.3 }, 2.13);
+    tl.to(counterEl, { opacity: 0, duration: 0.3, ease: 'none' }, 2.2);
+    tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3);
+    tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5);
+    tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1);
+    if (first) {
+      tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
+      tl.fromTo(foot, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 3.5);
+    }
 
-  function finish() {
-    stopChaos();
-    gsap.set([head, foot, seen, dot, words, '#hxGrid i'], { clearProps: 'all' });
-    done();
-    ['wheel', 'touchstart', 'keydown', 'click'].forEach(ev => removeEventListener(ev, skip));
+    const at = parseFloat(new URLSearchParams(location.search).get('at'));
+    if (first && !isNaN(at)) tl.call(() => { tl.pause(); running = false; }, null, at);
   }
-  function skip() { if (tl.progress() < 1) { tl.progress(1); tl.kill(); finish(); } }
-  ['wheel', 'touchstart', 'keydown', 'click'].forEach(ev => addEventListener(ev, skip, { passive: true }));
 
-  // 확인용: 주소 끝에 ?at=초 를 붙이면 그 순간에서 멈춤
-  const at = parseFloat(new URLSearchParams(location.search).get('at'));
-  if (!isNaN(at)) tl.call(() => { tl.pause(); running = false; }, null, at);
+  function finish(first) {
+    stopChaos();
+    chaos.style.display = 'none';
+    hero.classList.remove('hx-run');
+    hero.classList.add('hx-stage-on');
+    gsap.set([seen, dot, words], { clearProps: 'all' });
+    if (first) {
+      gsap.set([head, foot, '#hxGrid i'], { clearProps: 'all' });
+      root.classList.remove('hx-play');
+      ['wheel', 'touchstart', 'keydown', 'click'].forEach(ev => removeEventListener(ev, skip));
+    }
+    schedule();
+  }
+
+  // 다음 재생: 끝 화면을 HOLD 동안 보여 준 뒤, 표지가 보일 때만
+  let visible = true, timer = 0, waiting = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && waiting) { waiting = false; schedule(); }
+    }, { threshold: 0.4 }).observe(hero);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (visible && !document.hidden) run(false); else waiting = true;
+    }, HOLD);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && waiting && visible) { waiting = false; schedule(); } });
+
+  function skip() { if (tl && tl.progress() < 1) { tl.progress(1); } }
+
+  if (root.classList.contains('hx-play')) {
+    run(true);
+    ['wheel', 'touchstart', 'keydown', 'click'].forEach(ev => addEventListener(ev, skip, { passive: true }));
+  } else {
+    chaos.style.display = 'none';
+    schedule();
+  }
 })();
