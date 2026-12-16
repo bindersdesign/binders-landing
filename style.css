@@ -534,3 +534,10 @@ body.lb-open{overflow:hidden}
   .hx-corner span:nth-child(2){display:none}
   .hx-counter{bottom:48px}
 }
+
+/* 헤더 로고: BINDERS + BRAND DESIGN & FILM (2026-12-17 대표님 지정) */
+.head .brand{display:inline-flex;flex-direction:column;align-items:stretch;gap:3px;width:max-content}
+.wm-tag{display:flex;justify-content:space-between;font-family:"Mona Sans",sans-serif;font-weight:600;font-size:6.6px;line-height:1;color:#F42F1C;padding-left:.08em}
+.wm-tag i{font-style:normal;letter-spacing:0}
+.wm-tag i.sp{width:.5em}
+@media (max-width:720px){.wm-tag{font-size:5.8px}}
