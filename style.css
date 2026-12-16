@@ -486,3 +486,15 @@ body.lb-open{overflow:hidden}
   .hx-foot-in{flex-direction:column;align-items:flex-start;gap:22px}
   .hx-ko{font-size:18px}
 }
+
+/* ───── 새 워드마크 + 헤더 색 (2026-12-17) ───── */
+.wm{display:inline-flex;font-family:"Mona Sans",sans-serif;font-weight:500;font-size:24px;line-height:1;color:var(--ink);white-space:nowrap}
+.wm i{font-style:normal}
+.wm-w{color:#fff;font-size:30px}
+.head.on-dark .wm{color:#EDEDED}
+.nav a::after{background:#F42F1C}
+.cta-top{background:#0B0B0B;border:1.5px solid #0B0B0B}
+.cta-top:hover{background:#2A2A2A;border-color:#2A2A2A}
+.head.on-dark .cta-top{background:transparent;border-color:rgba(237,237,237,.45);color:#EDEDED}
+.head.on-dark .cta-top:hover{border-color:#EDEDED;background:rgba(237,237,237,.06)}
+@media (max-width:720px){.wm{font-size:21px}}
