@@ -541,3 +541,12 @@ body.lb-open{overflow:hidden}
 .wm-tag i{font-style:normal;letter-spacing:0}
 .wm-tag i.sp{width:.5em}
 @media (max-width:720px){.wm-tag{font-size:5.8px}}
+
+/* 아래 가운데: SCROLL 글자 대신 아래 삼각형 화살표 (2026-12-17) */
+.hx-arrow{display:flex;color:rgba(237,237,237,.6);animation:hxBob 2.4s ease-in-out infinite}
+.hx-arrow svg{display:block}
+@keyframes hxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-width:720px){.hx-corner span.hx-arrow{display:flex}}
+@media (prefers-reduced-motion:reduce){.hx-arrow{animation:none}}
+.hx-corner{display:grid;grid-template-columns:1fr auto 1fr}
+.hx-corner span:last-child{justify-self:end}
