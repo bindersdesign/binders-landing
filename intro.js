@@ -8,7 +8,7 @@
   const hero = $('#hero'), line = $('#hxLine');
   if (!hero || !line) return;
   const mobile = matchMedia('(max-width:720px)').matches;
-  const HOLD = 2000;
+  const HOLD = 1500;
 
   const cols = mobile ? 6 : 12;
   for (let i = 0; i < cols; i++) $('#hxGrid').appendChild(document.createElement('i'));
