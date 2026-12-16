@@ -1,4 +1,4 @@
-/* 표지 인트로 (4초, 휴대폰도 4초 — 2026-12-17) — 반복 재생
+/* 표지 인트로 (약 6초, PC/휴대폰 같음 — 2026-12-17) — 반복 재생
    혼돈(BRAND / VISUAL / DESIGN) → 세 단어 Signal 색 → 합쳐져 SEEN → 앞에 WE MAKE IT → 마침표
    첫 재생 끝에 메뉴/아래 글이 나타나고, 끝 화면을 HOLD초 보여 준 뒤 다시 처음부터 돈다(메뉴/아래 글은 그대로).
    첫 재생 중 클릭/스크롤/키를 누르면 바로 끝 화면. 표지가 화면 밖이면 다음 재생을 미룬다. 기획: 인트로_기획.md v2 */
@@ -131,26 +131,28 @@
     counterEl.textContent = '000';
 
     tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => finish(first) });
+    // 2026-12-17: 혼돈 1초 더(C), 세 단어 모인 뒤 0.5초 더(H1), SEEN 뒤 0.5초 더(H2). 움직임 속도는 그대로
+    const C = 1, H1 = 0.5, H2 = 0.5;
     const counter = { v: 0 };
     if (first) tl.to('#hxGrid i', { scaleY: 1, duration: 0.5, stagger: 0.025, ease: 'power2.out' }, 0);
-    tl.to(counter, { v: 100, duration: 2.3, ease: 'none',
+    tl.to(counter, { v: 100, duration: 2.3 + C + H1, ease: 'none',
       onUpdate: () => { counterEl.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0);
     tl.add(() => { t0 = performance.now(); running = true; requestAnimationFrame(loop); }, first ? 0.3 : 0.05);
     tl.fromTo(chaos, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, first ? 0.3 : 0.05);
-    tl.add(lock, 1.3);
-    tl.add(squeeze, 1.8);
+    tl.add(lock, 1.3 + C);
+    tl.add(squeeze, 1.8 + C + H1);
     tl.add(() => {
       chaos.style.display = 'none';
       hero.classList.add('hx-stage-on');
       const d = placeSeen();
       gsap.set(seen, { x: d.x, y: d.y, scaleX: 0.04 });
-    }, 2.12);
-    tl.to(seen, { scaleX: 1, duration: 0.3 }, 2.13);
-    tl.to(counterEl, { opacity: 0, duration: 0.3, ease: 'none' }, 2.2);
-    tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3);
-    tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5);
-    tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1);
-    if (first) tl.fromTo([head, corner], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
+    }, 2.12 + C + H1);
+    tl.to(seen, { scaleX: 1, duration: 0.3 }, 2.13 + C + H1);
+    tl.to(counterEl, { opacity: 0, duration: 0.3, ease: 'none' }, 2.2 + C + H1);
+    tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3 + C + H1 + H2);
+    tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5 + C + H1 + H2);
+    tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1 + C + H1 + H2);
+    if (first) tl.fromTo([head, corner], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4 + C + H1 + H2);
 
     const at = parseFloat(new URLSearchParams(location.search).get('at'));
     if (first && !isNaN(at)) tl.call(() => { tl.pause(); running = false; }, null, at);
