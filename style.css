@@ -550,3 +550,9 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.hx-arrow{animation:none}}
 .hx-corner{display:grid;grid-template-columns:1fr auto 1fr}
 .hx-corner span:last-child{justify-self:end}
+
+/* 헤더 로고 BINDERS만, 크게 / 화살표 키움 (2026-12-17) */
+.head .wm{font-size:30px}
+.hx-arrow{color:rgba(237,237,237,.7)}
+@keyframes hxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (max-width:720px){.head .wm{font-size:25px}.hx-arrow svg{width:15px;height:12px}}
