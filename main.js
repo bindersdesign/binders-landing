@@ -150,7 +150,7 @@ document.addEventListener('keydown', e => {
   }), { rootMargin: '-40% 0px -55% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   // 모바일 도크: 첫 화면(표지 버튼이 보일 때)과 문의 영역에서는 숨김
-  const dock = $('#dock'), contact = $('#contact'), heroCta = $('.hero-cta');
+  const dock = $('#dock'), contact = $('#contact'), heroCta = $('.hero-cta') || $('.hx-stage');
   if (dock && 'IntersectionObserver' in window) {
     const seen = new Map();
     const io = new IntersectionObserver(es => {
