@@ -515,3 +515,6 @@ body.lb-open{overflow:hidden}
   .hx-stack{align-items:flex-start}
   .hx-stage .hx-ko{text-align:left;font-size:17px;line-height:1.55}
 }
+
+/* 한글 한 줄은 화면에서 숨김(검색용 제목으로만 남김) 2026-12-17 */
+.hx-stage .hx-ko{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}

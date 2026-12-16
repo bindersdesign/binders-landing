@@ -8,7 +8,7 @@
   const hero = $('#hero'), line = $('#hxLine');
   if (!hero || !line) return;
   const mobile = matchMedia('(max-width:720px)').matches;
-  const HOLD = 4000;
+  const HOLD = 2000;
 
   const cols = mobile ? 6 : 12;
   for (let i = 0; i < cols; i++) $('#hxGrid').appendChild(document.createElement('i'));
@@ -151,7 +151,6 @@
     tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3);
     tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5);
     tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1);
-    tl.fromTo(sub, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 3.35);
     if (first) tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
 
     const at = parseFloat(new URLSearchParams(location.search).get('at'));
