@@ -419,7 +419,7 @@ body.lb-open{overflow:hidden}
   .pline{grid-template-columns:60px 1fr auto}
   .foot-in{grid-template-columns:1fr;gap:24px}
   .foot .copy{text-align:left}
-  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;height:60px;align-items:center;justify-content:space-between;padding:0 var(--pad);background:var(--cobalt);color:#fff;font-weight:700;font-size:18px;transition:transform .3s var(--ease)}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;height:60px;align-items:center;justify-content:space-between;padding:0 var(--pad);background:#1A1A1A;color:#fff;font-weight:700;font-size:18px;transition:transform .3s var(--ease)}
   .dock.off{transform:translateY(100%)}
   body{padding-bottom:60px}
   .lb{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}
