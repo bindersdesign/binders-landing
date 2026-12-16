@@ -15,7 +15,7 @@
 
   function fit() {
     line.style.setProperty('--hs', '100px');
-    const target = innerWidth * (mobile ? 0.66 : 0.58);
+    const target = innerWidth * (mobile ? 0.8 : 0.75);
     const w = mobile ? line.querySelector('.hx-l1').scrollWidth : line.scrollWidth;
     line.style.setProperty('--hs', Math.min(100 * target / w, 260) + 'px');
   }
@@ -27,7 +27,7 @@
   gsap.ticker.lagSmoothing(0);
 
   const chaos = $('#hxChaos'), barsBox = $('#hxBars'), counterEl = $('#hxCounter');
-  const seen = $('#hxSeen'), dot = $('#hxDot'), head = $('.head'), sub = $('#hxKo');
+  const seen = $('#hxSeen'), dot = $('#hxDot'), head = $('.head'), sub = $('#hxKo'), corner = $('#hxCorner');
   const words = gsap.utils.toArray('.hx-w>b');
   const SIG = '#F42F1C';
   const hr = () => hero.getBoundingClientRect();
@@ -151,7 +151,7 @@
     tl.to(seen, { x: 0, y: 0, duration: 0.8, ease: 'expo.inOut' }, 2.3);
     tl.fromTo(words, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.6, stagger: 0.14, immediateRender: true }, 2.5);
     tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 3.1);
-    if (first) tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
+    if (first) tl.fromTo([head, corner], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 3.4);
 
     const at = parseFloat(new URLSearchParams(location.search).get('at'));
     if (first && !isNaN(at)) tl.call(() => { tl.pause(); running = false; }, null, at);
@@ -164,7 +164,7 @@
     hero.classList.add('hx-stage-on');
     gsap.set([seen, dot, words, sub], { clearProps: 'all' });
     if (first) {
-      gsap.set([head, '#hxGrid i'], { clearProps: 'all' });
+      gsap.set([head, corner, '#hxGrid i'], { clearProps: 'all' });
       root.classList.remove('hx-play');
       ['wheel', 'touchstart', 'keydown', 'click'].forEach(ev => removeEventListener(ev, skip));
     }

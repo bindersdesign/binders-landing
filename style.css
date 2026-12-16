@@ -518,3 +518,19 @@ body.lb-open{overflow:hidden}
 
 /* 한글 한 줄은 화면에서 숨김(검색용 제목으로만 남김) 2026-12-17 */
 .hx-stage .hx-ko{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* 끝 화면 보강 (2026-12-17): 문장 75%, 모서리 작은 영문, 격자선 조금 진하게, 문장 정확히 가운데 */
+.hx-stage{padding-bottom:0}
+.hx-grid i{border-left-color:rgba(237,237,237,.12)}
+.hx-grid i:last-child{border-right-color:rgba(237,237,237,.12)}
+.hx-corner{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:center;z-index:4;pointer-events:none;
+  font-family:"Mona Sans",sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;color:rgba(237,237,237,.5)}
+.hx-corner span{letter-spacing:inherit}
+.hx-counter{bottom:56px}
+.hx-play .hx-corner{opacity:0}
+@media (max-width:720px){
+  .hx-stage{padding-bottom:0}
+  .hx-corner{font-size:11px;bottom:22px}
+  .hx-corner span:nth-child(2){display:none}
+  .hx-counter{bottom:48px}
+}
