@@ -20,7 +20,7 @@ const WORKS = [
   { id:'onsae', name:'온새', desc:'스킨케어 · 영문 회사 소개서',
     pages:['표지','브랜드 소개','대표 제품','제품 구성','만드는 과정','근거와 협업','문의'] }
 ];
-WORKS.push({ id:'before-after', name:'비포 · 애프터', desc:'같은 내용, 다른 인상', note:'', pages:['3쌍 비교'], hidden:true });
+WORKS.push({ id:'before-after', name:'비포 / 애프터', desc:'같은 내용, 다른 인상', note:'', pages:['3쌍 비교'], hidden:true });
 const img = (id, i) => id === 'before-after' ? 'assets/work/before-after.jpg' : `assets/work/${id}-${i + 1}.jpg`;
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -59,10 +59,11 @@ const $ = (s, r = document) => r.querySelector(s);
 
 /* 작업물 카드 */
 (() => {
-  $('#works').innerHTML = WORKS.filter(W => !W.hidden).map((W, i) => `
+  // 소개서 5종 + 비포 / 애프터 1장 (Selected Work 02 Company Profile)
+  $('#works').innerHTML = WORKS.map((W, i) => `
     <button type="button" class="work reveal" data-open="${W.id}" data-page="0">
-      <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"><span class="pill">${W.pages.length}쪽 보기 →</span></span>
-      <span class="meta"><span class="n">0${i + 1}</span><span><h3>${W.name}</h3><p>${W.desc}</p></span></span>
+      <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"><span class="pill">${W.pages.length > 1 ? W.pages.length + '쪽 보기' : '크게 보기'} →</span></span>
+      <span class="meta"><span class="n">0${i + 1}</span><span><h3>${W.name}</h3><p>${W.desc.replace(' · ', ' / ')}</p></span></span>
     </button>`).join('');
 })();
 
@@ -134,8 +135,10 @@ document.addEventListener('keydown', e => {
   els.forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
 })();
 (() => {
-  const head = $('.head'), hero = $('#hero'); let y0 = scrollY;
-  const dark = () => head.classList.toggle('on-dark', !!hero && scrollY < hero.offsetHeight - 72);
+  const head = $('.head'), hero = $('#hero'), sw = $('.sw'); let y0 = scrollY;
+  // 표지 위, 그리고 어두운 Selected Work 섹션 위에서는 머리말도 어둡게
+  const onSw = () => { if (!sw) return false; const r = sw.getBoundingClientRect(); return r.top <= 72 && r.bottom > 72; };
+  const dark = () => head.classList.toggle('on-dark', (!!hero && scrollY < hero.offsetHeight - 72) || onSw());
   dark();
   addEventListener('scroll', () => {
     const y = scrollY;
