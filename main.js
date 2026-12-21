@@ -281,3 +281,33 @@ form.addEventListener('submit', async e => {
   v.addEventListener('click',e=>{ if(e.target===v||e.target===box) close(); });
   document.addEventListener('keydown',e=>{ if(!v.hidden&&e.key==='Escape') close(); });
 })();
+
+/* 영상 카드: 누르면 그 자리에서 재생, 다시 누르면 정지, 끝나면 다시 재생 가능, 아래 바로 위치 이동 */
+(() => {
+  document.querySelectorAll('.sw-vid').forEach(v => {
+    const box = v.closest('.sw-box'), btn = box.querySelector('.sw-play'), bar = box.querySelector('.sw-bar'), fill = bar && bar.querySelector('i');
+    let raf = 0;
+    const set = on => { box.classList.toggle('playing', on); btn.setAttribute('aria-label', on ? '영상 정지' : '영상 재생'); };
+    const draw = () => { if (!fill || !v.duration) return; const p = v.currentTime / v.duration * 100; fill.style.width = p + '%'; bar.setAttribute('aria-valuenow', Math.round(p)); };
+    const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+    box.addEventListener('click', e => {
+      if (bar && bar.contains(e.target)) return;
+      if (v.paused) {
+        document.querySelectorAll('.sw-vid').forEach(o => { if (o !== v && !o.paused) o.pause(); });
+        if (v.ended) v.currentTime = 0;
+        v.preload = 'auto'; v.play().catch(() => {});
+      } else v.pause();
+    });
+    v.addEventListener('play', () => { set(true); box.classList.add('started'); cancelAnimationFrame(raf); loop(); });
+    v.addEventListener('pause', () => { set(false); cancelAnimationFrame(raf); draw(); });
+    v.addEventListener('ended', () => { set(false); cancelAnimationFrame(raf); box.classList.remove('started'); if (fill) fill.style.width = '0'; v.currentTime = 0; v.load(); });
+    if (bar) {
+      const seek = e => { const r = bar.getBoundingClientRect(); const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1); if (v.duration) { v.currentTime = x * v.duration; draw(); } };
+      bar.addEventListener('pointerdown', e => { e.stopPropagation(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); seek(e); });
+      bar.addEventListener('pointermove', e => { if (bar.classList.contains('drag')) seek(e); });
+      const end = e => { bar.classList.remove('drag'); if (bar.hasPointerCapture && bar.hasPointerCapture(e.pointerId)) bar.releasePointerCapture(e.pointerId); };
+      bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+      bar.addEventListener('click', e => e.stopPropagation());
+    }
+  });
+})();
