@@ -636,7 +636,7 @@ body.lb-open{overflow:hidden}
 .sw-more{display:none}
 
 /* 02 소개서 카드 (기존 카드를 어두운 면에 맞춤) */
-.sw .works{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 16px}
+.sw .works{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px}
 .sw .works .work:last-child:nth-child(odd){grid-column:auto}
 .sw .work .shot{border:0;background:#1A1A1A}
 .sw .work .pill{background:rgba(0,0,0,.72);font-size:14px;padding:7px 14px}

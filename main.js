@@ -59,8 +59,8 @@ const $ = (s, r = document) => r.querySelector(s);
 
 /* 작업물 카드 */
 (() => {
-  // 소개서 5종 + 비포 / 애프터 1장 (Selected Work 02 Company Profile)
-  $('#works').innerHTML = WORKS.map((W, i) => `
+  // 소개서 4종 (도담 / 비포 애프터는 카드에서 뺌, 띠와 표지 줄에는 그대로)
+  $('#works').innerHTML = WORKS.filter(W => !W.hidden && W.id !== 'dodam').map((W, i) => `
     <button type="button" class="work reveal" data-open="${W.id}" data-page="0">
       <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"></span>
       <span class="meta"><h3>${W.name}</h3><p>${W.desc.replace(' · ', ' / ')}</p></span>
