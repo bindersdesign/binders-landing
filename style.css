@@ -695,7 +695,7 @@ body.lb-open{overflow:hidden}
 .dp-open img{display:block;width:100%;height:auto;transition:transform .6s ease}
 .dp-open::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,rgba(14,14,14,0),rgba(14,14,14,.8));pointer-events:none}
 .dp-more{position:absolute;left:50%;margin-left:-10px;bottom:12px;z-index:1;width:20px;height:20px;display:flex;align-items:center;justify-content:center;opacity:.6;transition:opacity .3s,transform .3s}.dp-more::before{content:"";width:9px;height:9px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg);margin-top:-5px;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}.dp-open:hover .dp-more{opacity:1;transform:translateY(3px)}
-.dp-open:hover img{transform:translateY(-4%)}
+
 .dp figcaption{display:flex;align-items:baseline;gap:8px;margin-top:10px}
 .dp figcaption b{font-size:14px;font-weight:400;color:#D8D8D8;letter-spacing:-.02em}
 .dp figcaption span{font-size:13px;color:#6E6E6E}
@@ -713,3 +713,13 @@ body.lb-open{overflow:hidden}
 .sw-head-note{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .sw-note{font-size:14px;color:#6E6E6E;white-space:nowrap;padding-bottom:2px}
 @media (max-width:720px){.sw-note{font-size:13px}}
+
+/* 문의하기: 얇은 박스, 화살표 없음, 마우스 올리면 색 반전 */
+.cta-top,.cta-top:hover,.head.on-dark .cta-top,.head.on-dark .cta-top:hover{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid #0B0B0B;background:transparent;color:#0B0B0B;font-weight:500;font-size:16px;letter-spacing:-.02em;transition:background .25s,color .25s,border-color .25s}
+.cta-top:hover{background:#0B0B0B;color:#fff}
+.head.on-dark .cta-top{border-color:rgba(237,237,237,.5);color:#EDEDED}
+.head.on-dark .cta-top:hover{background:#EDEDED;border-color:#EDEDED;color:#0B0B0B}
+.mnav-in a.mnav-cta{justify-content:center;border:1px solid rgba(237,237,237,.5);padding:16px 20px;font-weight:500}
+.dock{justify-content:center;font-weight:500}@media (max-width:720px){.cta-top,.head.on-dark .cta-top{display:none}}
+/* 좁은 PC 창에서도 상단 메뉴 보이기 */
+@media (min-width:861px) and (max-width:1100px){.nav{display:flex;gap:22px;font-size:15px}.burger{display:none}}
