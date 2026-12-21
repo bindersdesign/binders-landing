@@ -67,6 +67,18 @@ const $ = (s, r = document) => r.querySelector(s);
     </button>`).join('');
 })();
 
+/* 연출컷 더 보기 / 접기 (휴대폰) */
+(() => {
+  const btn = $('#pvMore'), pv = $('#pv'); if (!btn || !pv) return;
+  btn.addEventListener('click', () => {
+    const open = pv.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'View Less' : 'View More';
+    btn.setAttribute('aria-label', open ? '연출컷 접기' : '연출컷 더 보기');
+    if (!open) { const top = pv.closest('.sw-cat') || pv; window.scrollTo({ top: top.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+  });
+})();
+
 /* ───────── 라이트박스 ───────── */
 const lb = $('#lb'), lbImg = $('#lbImg'), lbName = $('#lbName'), lbCount = $('#lbCount'), lbThumbs = $('#lbThumbs');
 let cur = null, idx = 0, lastFocus = null;

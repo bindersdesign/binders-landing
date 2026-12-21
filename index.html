@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="style.css?v=63">
 <script>(function(d){d.classList.add('js');try{if(!/[?&]nointro\b/.test(location.search)&&!/#./.test(location.hash)){d.classList.add('hx-play');setTimeout(function(){d.classList.remove('hx-play')},7000)}}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {
@@ -157,7 +157,7 @@
 <!-- ───── 02 Work (Selected Work, 어두운 면) ───── -->
 <section class="sw" id="work">
   <div class="sw-wrap">
-    <div class="ab-meta sw-meta"><span>(02)&nbsp;&nbsp;Work</span><span>Selected Projects</span></div>
+    <div class="ab-meta sw-meta"><span>(02)&nbsp;&nbsp;Work</span></div>
     <h2 class="sw-title">Selected Work</h2>
 
     <!-- 01 Product Visual -->
@@ -188,7 +188,7 @@
         <figure class="pv-item pc-only" style="--pc:2/6/3/7"><img src="assets/work/pv-30.jpg" alt="몬딕 유자 홈 디퓨저 체크 테이블 연출컷" loading="lazy"><figcaption><b>MONDIC</b><span>홈 디퓨저</span></figcaption></figure>
         <figure class="pv-item wide pc-only fx-l" style="--pc:5/1/6/3"><img src="assets/work/pv-18.jpg" alt="플로우런 넥워머 설원 질주 연출컷" loading="lazy"><figcaption><b>FLOWRUN</b><span>넥워머</span></figcaption></figure>
       </div>
-      <button type="button" class="sw-more" onclick="document.getElementById('pv').classList.add('open');this.remove()">연출컷 더 보기</button>
+      <button type="button" class="sw-more" id="pvMore" aria-expanded="false" aria-controls="pv" aria-label="연출컷 더 보기">View More</button>
     </div>
 
     <!-- 03 Detail Page -->
@@ -212,12 +212,11 @@
     <div class="sw-cat">
       <div class="sw-head"><div><h3>Video</h3><p>브랜드 영상 / 광고 영상</p></div></div>
       <div class="sw-ph sw-ph2">
-        <figure><div class="sw-box wide"><img src="assets/work/video-wedding.jpg" alt="결혼식 축무 영상 FIRST SNOW 키프레임" loading="lazy"></div><figcaption><b>Wedding Film</b><span>웨딩</span></figcaption></figure>
         <figure><div class="sw-box wide"><img src="assets/work/video-monitor.jpg" alt="모니터 브랜드 영상 엔딩 키프레임" loading="lazy"></div><figcaption><b>Monitor</b><span>의료기기</span></figcaption></figure>
       </div>
     </div>
 
-    <p class="sw-note">일부 작업은 바인더스가 가상 브랜드로 만든 샘플입니다</p>
+    <p class="sw-note">* 일부는 바인더스 자체 기획 프로젝트입니다</p>
   </div>
 </section>
 
@@ -506,6 +505,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="intro.js?v=11"></script>
-<script src="main.js?v=29"></script>
+<script src="main.js?v=32"></script>
 </body>
 </html>

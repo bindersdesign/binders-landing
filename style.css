@@ -675,6 +675,8 @@ body.lb-open{overflow:hidden}
 @media (max-width:720px){
   .sw-meta{font-size:13px;padding-top:18px}
   .sw-head{padding-top:18px;margin-bottom:22px}
+  .sw-head h3{font-size:20px}
+  .sw-head p{font-size:14px;margin-top:4px}
   .pv{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .pv-item,.pv-item.big,.pv-item.wide{grid-area:var(--m);aspect-ratio:4/5}
   .pv-item.mbig{aspect-ratio:auto}
@@ -682,7 +684,7 @@ body.lb-open{overflow:hidden}
   .pv-item.pc-only{display:none}
   .pv:not(.open) .pv-item:nth-child(n+7){display:none}
   .pv-item figcaption{display:none}
-  .sw-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:16px;border:1px solid #444;color:#fff;font-size:16px;font-weight:700}
+  .sw-more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:20px;padding:0;background:#1A1A1A;border:0;color:#D8D8D8;font-family:"Mona Sans","Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;transition:background .2s}.sw-more::after{content:"+";font-size:18px;font-weight:300;line-height:1;margin-top:-2px}.sw-more:active{background:#242424;color:#fff}.sw-more[aria-expanded="true"]::after{content:"\2212"}
   .sw .works{grid-template-columns:1fr;gap:32px}
   .sw-ph3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sw-ph2{grid-template-columns:1fr}
@@ -708,11 +710,19 @@ body.lb-open{overflow:hidden}
 @media (max-width:720px){
   .dps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .dp-open{height:440px}
-  .dp-more{bottom:11px}
+  .dp-more{bottom:11px}.dp-more::before{width:8px;height:8px;border-right-width:1.5px;border-bottom-width:1.5px;margin-top:-4px}
 }
 .sw-head-note{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .sw-note{font-size:14px;color:#6E6E6E;white-space:nowrap;padding-bottom:2px}
 @media (max-width:720px){.sw-note{font-size:13px}}
+/* 머리말 오른쪽 안내는 위 여백 없음 (네 칸 제목 높이 맞춤) */
+.sw-head .sw-note{margin-top:0}
+/* Video 캡션: 다른 칸과 같은 크기, 한 줄 */
+.sw-ph figcaption{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-top:10px}
+.sw-ph figcaption b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:500;letter-spacing:-.02em;color:#D8D8D8;line-height:1.3}
+.sw-ph figcaption span{font-size:13px;color:#6E6E6E;line-height:1.3}
+/* 휴대폰 소개서 카드 2개씩 */
+@media (max-width:720px){.sw .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}#works .work .meta{flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}}
 
 /* 문의하기: 얇은 박스, 화살표 없음, 마우스 올리면 색 반전 */
 .cta-top,.cta-top:hover,.head.on-dark .cta-top,.head.on-dark .cta-top:hover{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid #0B0B0B;background:transparent;color:#0B0B0B;font-weight:500;font-size:16px;letter-spacing:-.02em;transition:background .25s,color .25s,border-color .25s}
