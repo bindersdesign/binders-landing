@@ -251,3 +251,18 @@ form.addEventListener('submit', async e => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) set(false); });
   matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
+
+/* 상세페이지 전체 보기 */
+(function(){
+  const v=document.getElementById('dpv'); if(!v) return;
+  const im=document.getElementById('dpvImg'), nm=document.getElementById('dpvName'), box=document.getElementById('dpvIn');
+  let last=null;
+  document.querySelectorAll('.dp-open').forEach(b=>b.addEventListener('click',()=>{
+    last=b; im.src=b.dataset.dp; im.alt=b.getAttribute('aria-label'); nm.textContent=b.dataset.name;
+    v.hidden=false; box.scrollTop=0; document.documentElement.style.overflow='hidden'; document.getElementById('dpvClose').focus();
+  }));
+  function close(){ v.hidden=true; document.documentElement.style.overflow=''; if(last) last.focus(); }
+  document.getElementById('dpvClose').addEventListener('click',close);
+  v.addEventListener('click',e=>{ if(e.target===v||e.target===box) close(); });
+  document.addEventListener('keydown',e=>{ if(!v.hidden&&e.key==='Escape') close(); });
+})();
