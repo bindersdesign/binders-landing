@@ -62,8 +62,8 @@ const $ = (s, r = document) => r.querySelector(s);
   // 소개서 5종 + 비포 / 애프터 1장 (Selected Work 02 Company Profile)
   $('#works').innerHTML = WORKS.map((W, i) => `
     <button type="button" class="work reveal" data-open="${W.id}" data-page="0">
-      <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"><span class="pill">${W.pages.length > 1 ? W.pages.length + '쪽 보기' : '크게 보기'} →</span></span>
-      <span class="meta"><span class="n">0${i + 1}</span><span><h3>${W.name}</h3><p>${W.desc.replace(' · ', ' / ')}</p></span></span>
+      <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"></span>
+      <span class="meta"><h3>${W.name}</h3><p>${W.desc.replace(' · ', ' / ')}</p></span>
     </button>`).join('');
 })();
 
