@@ -152,6 +152,9 @@ document.addEventListener('keydown', e => {
     if (en.isIntersecting) { links.forEach(l => l.classList.remove('on')); a.classList.add('on'); }
   }), { rootMargin: '-40% 0px -55% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  // 표지(배너) 위에서는 메뉴 밑줄 없음
+  const clearOnHero = () => { if (hero && hero.getBoundingClientRect().bottom > innerHeight * 0.45) links.forEach(l => l.classList.remove('on')); };
+  clearOnHero(); addEventListener('scroll', clearOnHero, { passive: true });
   // 모바일 도크: 첫 화면(표지 버튼이 보일 때)과 문의 영역에서는 숨김
   const dock = $('#dock'), contact = $('#contact'), heroCta = $('.hero-cta') || $('.hx-stage');
   if (dock && 'IntersectionObserver' in window) {

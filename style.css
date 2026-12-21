@@ -723,3 +723,5 @@ body.lb-open{overflow:hidden}
 .dock{justify-content:center;font-weight:500}@media (max-width:720px){.cta-top,.head.on-dark .cta-top{display:none}}
 /* 좁은 PC 창에서도 상단 메뉴 보이기 */
 @media (min-width:861px) and (max-width:1100px){.nav{display:flex;gap:22px;font-size:15px}.burger{display:none}}
+/* 상세페이지 / 연출컷 브랜드명 Medium */
+.dp figcaption b,.pv-item figcaption b{font-weight:500}
