@@ -9,6 +9,12 @@
   if (!hero || !line) return;
   const mobile = matchMedia('(max-width:720px)').matches;
   const HOLD = 1500;
+  // 앱 안 브라우저에서 화면이 계산 높이보다 길게 보일 때 표지 바탕을 그만큼 늘린다(줄이지는 않음, 휴대폰만)
+  if (mobile) {
+    let vw = innerWidth, vh = 0;
+    const grow = () => { if (innerWidth !== vw) { vw = innerWidth; vh = 0; } if (innerHeight > vh) { vh = innerHeight; hero.style.setProperty('--vh', vh + 'px'); } };
+    grow(); addEventListener('resize', grow);
+  }
 
   const cols = mobile ? 6 : 12;
   for (let i = 0; i < cols; i++) $('#hxGrid').appendChild(document.createElement('i'));
@@ -30,7 +36,7 @@
   const seen = $('#hxSeen'), dot = $('#hxDot'), head = $('.head'), sub = $('#hxKo'), corner = $('#hxCorner');
   const words = gsap.utils.toArray('.hx-w>b');
   const SIG = '#F42F1C';
-  const hr = () => hero.getBoundingClientRect();
+  const stage = $('.hx-stage') || hero, hr = () => stage.getBoundingClientRect(); // 글자 자리는 100svh 기준(.hx-stage), 바탕(hero)은 더 길 수 있음
   const fs = Math.min(innerHeight * (mobile ? 0.085 : 0.1), innerWidth * (mobile ? 0.13 : 0.085));
   hero.style.setProperty('--fs', fs + 'px');
 

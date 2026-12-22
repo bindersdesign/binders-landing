@@ -281,7 +281,7 @@ form.addEventListener('submit', async e => {
     io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.src=e.target.dataset.src; io.unobserve(e.target); } }),{root:box,rootMargin:'2500px 0px'});
     hs.forEach((h,i)=>{
       const im=new Image(860,+h); im.style.aspectRatio='860/'+h; im.alt=i?'':alt; im.decoding='async';
-      im.dataset.src=b.dataset.dp.replace('.jpg','-'+String(i+1).padStart(2,'0')+'.jpg');
+      im.dataset.src=b.dataset.dp.replace('.jpg','-'+String(i+1).padStart(2,'0')+'.jpg'+(b.dataset.v?'?v='+b.dataset.v:''));
       pg.append(im); if(i<2) im.src=im.dataset.src; else io.observe(im);
     });
   }
