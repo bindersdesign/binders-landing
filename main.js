@@ -270,13 +270,26 @@ form.addEventListener('submit', async e => {
 /* 상세페이지 전체 보기 */
 (function(){
   const v=document.getElementById('dpv'); if(!v) return;
-  const im=document.getElementById('dpvImg'), nm=document.getElementById('dpvName'), box=document.getElementById('dpvIn');
-  let last=null;
+  const pg=document.getElementById('dpvPg'), nm=document.getElementById('dpvName'), box=document.getElementById('dpvIn');
+  let last=null, io=null;
+  /* data-hs(조각 높이)가 있으면 detail-이름-01.jpg부터 이어 붙여 끝까지 보여 준다. 없으면 이미지 한 장 */
+  function clear(){ if(io) io.disconnect(); io=null; pg.replaceChildren(); }
+  function fill(b){
+    clear();
+    const hs=(b.dataset.hs||'').split(',').filter(Boolean), alt=b.getAttribute('aria-label');
+    if(!hs.length){ const im=new Image(); im.alt=alt; im.src=b.dataset.dp; pg.append(im); return; }
+    io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.src=e.target.dataset.src; io.unobserve(e.target); } }),{root:box,rootMargin:'2500px 0px'});
+    hs.forEach((h,i)=>{
+      const im=new Image(860,+h); im.style.aspectRatio='860/'+h; im.alt=i?'':alt; im.decoding='async';
+      im.dataset.src=b.dataset.dp.replace('.jpg','-'+String(i+1).padStart(2,'0')+'.jpg');
+      pg.append(im); if(i<2) im.src=im.dataset.src; else io.observe(im);
+    });
+  }
   document.querySelectorAll('.dp-open').forEach(b=>b.addEventListener('click',()=>{
-    last=b; im.src=b.dataset.dp; im.alt=b.getAttribute('aria-label'); nm.textContent=b.dataset.name;
-    v.hidden=false; box.scrollTop=0; document.documentElement.style.overflow='hidden'; document.getElementById('dpvClose').focus();
+    last=b; nm.textContent=b.dataset.name;
+    v.hidden=false; fill(b); box.scrollTop=0; document.documentElement.style.overflow='hidden'; document.getElementById('dpvClose').focus();
   }));
-  function close(){ v.hidden=true; document.documentElement.style.overflow=''; if(last) last.focus(); }
+  function close(){ v.hidden=true; clear(); document.documentElement.style.overflow=''; if(last) last.focus(); }
   document.getElementById('dpvClose').addEventListener('click',close);
   v.addEventListener('click',e=>{ if(e.target===v||e.target===box) close(); });
   document.addEventListener('keydown',e=>{ if(!v.hidden&&e.key==='Escape') close(); });
