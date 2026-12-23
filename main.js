@@ -213,11 +213,11 @@ function validate(d){
   if (!(isEmail(d.contact) || isPhone(d.contact))) bad.push('f-contact');
   if (!d.message) bad.push('f-msg');
   bad.forEach(id => document.getElementById(id).classList.add('invalid'));
-  if (bad.length) { document.getElementById(bad[0]).focus(); return bad.includes('f-contact') && d.contact ? '이메일 또는 전화번호 형식을 확인해 주세요.' : '회사명·성함, 연락처, 문의 내용을 입력해 주세요.'; }
-  if (!$('#f-agree').checked) return '개인정보 수집·이용에 동의해 주세요.';
+  if (bad.length) { document.getElementById(bad[0]).focus(); return bad.includes('f-contact') && d.contact ? '이메일 또는 전화번호 형식을 확인해 주세요.' : '회사명 / 성함, 연락처, 문의 내용을 입력해 주세요.'; }
+  if (!$('#f-agree').checked) return '개인정보 수집과 이용에 동의해 주세요.';
   return '';
 }
-const bodyText = d => [`회사명 · 성함: ${d.name}`, `연락처: ${d.contact}`, `필요한 자료: ${d.docs || '-'}`, '', '[문의 내용]', d.message].join('\n');
+const bodyText = d => [`회사명 / 성함: ${d.name}`, `연락처: ${d.contact}`, `필요한 자료: ${d.docs || '-'}`, '', '[문의 내용]', d.message].join('\n');
 
 form.addEventListener('submit', async e => {
   e.preventDefault();

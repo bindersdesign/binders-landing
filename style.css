@@ -783,5 +783,148 @@ body.lb-open{overflow:hidden}
 }
 
 /* Work 분야 제목: 대문자, PC 400 / 휴대폰 500 (2026-12-23) */
-.sw-head h3{font-weight:400;text-transform:uppercase;letter-spacing:-.02em}
+.sw-head h3{font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
 @media (max-width:720px){.sw-head h3{font-weight:500}}
+
+/* Why Binders: Binding Note (2026-12-23). wy-pc / wy-mo = PC와 휴대폰 문구가 다른 곳 */
+.wy{background:#fff;color:#1A1A1A;padding:clamp(72px,9.9vw,142px) 0;letter-spacing:-.04em}
+.wy p{margin:0}
+.wy .wy-t,.wy .wy-x{font-size:clamp(17px,1.39vw,20px);font-weight:400;line-height:1.8}
+.wy .wy-t{margin-top:clamp(48px,5.3vw,76px)}
+.wy .wy-n{font-size:clamp(36px,3.9vw,56px);font-weight:300;line-height:1.38;letter-spacing:-.04em;color:#949494;margin-top:clamp(46px,5.1vw,73px)}
+.wy .wy-n b{font-weight:300;color:#1A1A1A}
+.wy .wy-x{margin-top:clamp(44px,4.9vw,71px)}
+.wy .wy-mo{display:none}
+@media (max-width:720px){
+  .wy .wy-pc{display:none}
+  .wy .wy-mo{display:block}
+  .wy .wy-mo p{letter-spacing:-.03em}
+  .wy .wy-mo p+p{margin-top:20px}
+  .wy .ab-title{margin-top:48px}
+  .wy .wy-t,.wy .wy-x{font-size:min(17px,4.7vw);letter-spacing:-.03em}
+  .wy .wy-t{margin-top:46px}
+  .wy .wy-n{font-size:min(32px,8.2vw);margin-top:41px}
+  .wy .wy-x{margin-top:41px}
+}
+
+/* FAQ: Before We Start (2026-12-23). mb = 휴대폰에서만 줄바꿈 */
+.qa{background:#fff;color:#1A1A1A;padding:clamp(72px,9.9vw,142px) 0}
+.qa h3,.qa p{margin:0;letter-spacing:-.04em}
+.qa .qa-l{margin-top:clamp(48px,5.6vw,80px);interpolate-size:allow-keywords}
+.qa details{border-bottom:1px solid #DEDEDE}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,2.1vw,30px) 0;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa h3{font-size:clamp(28px,2.78vw,40px);font-weight:300;line-height:1.3;color:#949494;transition:color .25s}
+.qa details[open] h3,.qa summary:hover h3{color:#1A1A1A}
+.qa summary:focus-visible{outline:2px solid #1A1A1A;outline-offset:4px}
+.qa i{position:relative;flex:none;width:22px;height:22px}
+.qa i::before,.qa i::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:#949494;transition:transform .3s,background .25s}
+.qa i::after{transform:rotate(90deg)}
+.qa details[open] i::before{background:#1A1A1A}
+.qa details[open] i::after{background:#1A1A1A;transform:rotate(0)}
+.qa .qa-x{padding:clamp(2px,.4vw,6px) 0 clamp(34px,3.3vw,48px)}
+.qa .qa-x p{font-size:clamp(17px,1.39vw,20px);line-height:1.8}
+.qa .mb{display:none}
+.qa details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.qa details[open]::details-content{height:auto}
+@media (max-width:720px){
+  .qa .ab-title{margin-top:48px}
+  .qa .qa-l{margin-top:34px}
+  .qa summary{gap:16px;padding:20px 0}
+  .qa h3{font-size:min(24px,6.2vw)}
+  .qa i{width:16px;height:16px}
+  .qa .qa-x{padding:0 0 30px}
+  .qa .qa-x p{font-size:min(17px,4.7vw);letter-spacing:-.03em}
+  .qa .qa-x p+p{margin-top:16px}
+  .qa .mb{display:inline}
+}
+@media (prefers-reduced-motion:reduce){.qa *,.qa details::details-content{transition:none}}
+
+/* ───── 06 Contact ───── */
+.co{background:#1A1A1A;color:#fff;padding:clamp(72px,9.9vw,142px) 0 clamp(72px,8.4vw,120px);letter-spacing:-.04em}
+.co p{margin:0}
+.co .ab-meta{border-top-color:#fff}
+.co .co-n{font-size:clamp(36px,3.9vw,56px);font-weight:400;line-height:1.38;letter-spacing:-.04em;color:#8C8C8C;margin-top:clamp(46px,5.1vw,73px)}
+.co .co-n b{font-weight:400;color:#fff}
+.co .co-t{font-size:clamp(17px,1.39vw,20px);line-height:1.8;margin-top:clamp(28px,2.8vw,40px)}
+.co .co-f{margin-top:clamp(72px,8.4vw,120px)}
+.co fieldset{border:0;margin:0;padding:0;min-width:0}
+.co legend,.co .co-i label{display:block;padding:0;font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.03em;color:#A6A6A6}
+.co .co-w{display:flex;flex-wrap:wrap;gap:clamp(12px,1.3vw,18px) clamp(28px,2.9vw,42px);margin-top:clamp(20px,1.9vw,28px)}
+.co .co-br{flex-basis:100%;height:0;margin-top:calc(clamp(12px,1.3vw,18px)*-1)}
+.co .co-w label{position:relative;cursor:pointer}
+.co .co-w input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.co .co-w span{display:block;font-size:clamp(28px,2.78vw,40px);font-weight:300;line-height:1.35;letter-spacing:-.04em;color:#8C8C8C;padding-bottom:4px;background:linear-gradient(#F42F1C,#F42F1C) 0 100%/0 2px no-repeat;transition:color .25s,background-size .3s}
+.co .co-w label:hover span{color:#fff}
+.co .co-w input:checked+span{color:#fff;background-size:100% 2px}
+.co .co-w input:focus-visible+span{outline:2px solid #fff;outline-offset:6px}
+.co .co-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4.17vw,60px);margin-top:clamp(56px,5.6vw,80px)}
+.co .co-two+.co-i{margin-top:clamp(36px,3.5vw,50px)}
+.co .co-i input,.co .co-i textarea{display:block;width:100%;margin:0;padding:14px 0 16px;border:0;border-bottom:1px solid #6B6B6B;border-radius:0;background:transparent;color:#fff;font:inherit;font-size:clamp(18px,1.53vw,22px);font-weight:400;line-height:1.5;letter-spacing:-.04em;outline:0;transition:border-color .2s}
+.co .co-i textarea{resize:none;field-sizing:content;min-height:118px}
+.co .co-i ::placeholder{color:#7D7D7D;opacity:1}
+.co .co-i input:focus,.co .co-i textarea:focus{border-bottom-color:#fff}
+.co .invalid{border-bottom-color:#FF6B57!important}
+.co .co-end{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:clamp(36px,3.5vw,50px)}
+.co .co-a{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.7;letter-spacing:-.03em;color:#A6A6A6;cursor:pointer}
+.co .co-a input{appearance:none;flex:none;width:20px;height:20px;margin:3px 0 0;border:1px solid #8C8C8C;border-radius:0;background:transparent;cursor:pointer}
+.co .co-a input:checked{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%231A1A1A' stroke-width='1.8'%3E%3Cpath d='M4 9.2l3.4 3.4L14 6'/%3E%3C/svg%3E") center/18px no-repeat}
+.co .co-b{flex:none;width:280px;height:68px;border:1px solid #fff;border-radius:0;background:#fff;color:#1A1A1A;font:inherit;font-size:18px;font-weight:600;letter-spacing:-.04em;cursor:pointer;transition:background .25s,color .25s}
+.co .co-b:hover{background:transparent;color:#fff}
+.co .co-b[disabled]{opacity:.55;cursor:wait}
+.co :focus-visible{outline-color:#fff}
+.co .form-status{margin-top:20px;font-size:16px;font-weight:500;min-height:1.7em;text-align:right;color:#fff}
+.co .form-status.err{color:#FF8A7A}
+.co .co-d{margin-top:clamp(72px,8.4vw,120px);border-top:1px solid #4A4A4A;padding-top:26px}
+.co .co-l{display:flex;justify-content:space-between;align-items:baseline;gap:20px 40px;flex-wrap:wrap;margin-top:clamp(24px,2.5vw,36px);font-size:clamp(28px,2.78vw,40px);font-weight:300;line-height:1.3}
+.co .co-l a{transition:color .25s}
+.co .co-l a:hover{color:#F42F1C}
+.co .co-c{margin-left:18px;padding:4px 0;border:0;border-bottom:1px solid #8C8C8C;background:none;color:#A6A6A6;font:inherit;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.03em;vertical-align:middle;cursor:pointer}
+.co .co-c:hover{color:#fff;border-color:#fff}
+.co .mb{display:none}
+@media (max-width:1000px){.co .mb{display:inline}}
+.fo{background:#1A1A1A;color:#8C8C8C;padding:0 0 48px;font-size:14px;letter-spacing:-.03em}
+.fo .fo-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.fo p{margin:0;font-size:14px;line-height:1.6;color:#8C8C8C}
+.fo .wm-w{font-size:26px}
+@media (max-width:720px){
+  .co .ab-title{margin-top:48px}
+  .co .co-n{font-size:min(32px,8.2vw);margin-top:41px}
+  .co .co-t{font-size:min(17px,4.7vw);letter-spacing:-.03em;margin-top:26px}
+  .co .co-f{margin-top:64px}
+  .co .co-w{gap:10px 24px}
+  .co .co-w span{font-size:min(26px,6.7vw)}
+  .co .co-two{grid-template-columns:1fr;gap:34px;margin-top:52px}
+  .co .co-two+.co-i{margin-top:34px}
+  .co .co-i input,.co .co-i textarea{font-size:17px;letter-spacing:-.03em}
+  .co .co-end{display:block;margin-top:30px}
+  .co .co-a{font-size:14px}
+  .co .co-b{display:block;width:100%;height:60px;margin-top:30px}
+  .co .form-status{text-align:left}
+  .co .co-d{margin-top:52px;padding-top:22px}
+  .co .co-l{display:block;font-size:min(26px,6.7vw);margin-top:18px}
+  .co .co-l p+p{margin-top:8px}
+  .co .co-c{margin-left:12px;font-size:14px}
+  .co .co-br{margin-top:0}
+  .fo{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){.co *{transition:none!important}}
+/* 양식 폭과 간격 */
+@media (min-width:721px){
+  .co .co-f{margin-top:clamp(56px,5.6vw,80px)}
+  .co .co-w{gap:clamp(8px,.85vw,12px) clamp(24px,2.3vw,33px);margin-top:20px}
+  .co .co-w span{font-size:clamp(24px,2.09vw,30px)}
+  .co .co-br{margin-top:calc(clamp(8px,.85vw,12px)*-1)}
+  .co .co-two{gap:40px;margin-top:clamp(44px,3.9vw,56px)}
+  .co .co-two+.co-i{margin-top:36px}
+  .co .co-i input,.co .co-i textarea{font-size:18px;padding:10px 0 14px}
+  .co .co-i textarea{min-height:92px}
+  .co .co-end{margin-top:32px}
+  .co .co-b{width:200px;height:60px;font-size:17px}
+  .co .co-l{font-size:clamp(24px,2.09vw,30px);justify-content:flex-start;gap:16px 56px;margin-top:0}
+}@media (min-width:721px){.co .co-f{max-width:780px}.co .co-d{margin-top:clamp(56px,5.6vw,80px);padding-top:clamp(32px,2.8vw,40px)}}
+@media (max-width:720px){.co .co-f{margin-top:52px}.co .co-w{gap:0 22px;margin-top:16px}.co .co-w label{margin-bottom:6px}.co .co-w span{font-size:min(24px,6.2vw)}.co .co-two{gap:28px;margin-top:36px}.co .co-two+.co-i{margin-top:28px}.co .co-i input,.co .co-i textarea{padding:10px 0 13px}.co .co-i textarea{min-height:92px}.co .co-b{height:56px;margin-top:26px}.co .co-d{margin-top:24px;padding-top:28px}.co .co-l{margin-top:0;font-size:min(24px,6.2vw)}}
+/* 큰 문장과 본문 간격은 Why Binders와 같게 */
+.co .co-n{color:#949494}
+@media (min-width:721px){.co .co-t{margin-top:clamp(46px,5vw,71px)}.co .co-f{margin-top:clamp(48px,4.4vw,64px)}}
+@media (max-width:720px){.co .co-t{margin-top:41px}.co .co-f{margin-top:44px}}

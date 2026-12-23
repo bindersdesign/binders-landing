@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=72">
+<link rel="stylesheet" href="style.css?v=76">
 <script>(function(d){d.classList.add('js');try{if(!/[?&]nointro\b/.test(location.search)&&!/#./.test(location.hash)){d.classList.add('hx-play');setTimeout(function(){d.classList.remove('hx-play')},7000)}}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {
@@ -41,7 +41,6 @@
   "url": "https://binders.co.kr/",
   "logo": "https://binders.co.kr/assets/logo.png",
   "image": "https://binders.co.kr/assets/og.jpg",
-  "founder": {"@type": "Person", "name": "정우민"},
   "email": "jeong150702@gmail.com",
   "telephone": "+82-10-8914-3165",
   "description": "바인더스는 브랜드의 가치가 고객의 눈에 온전히 닿도록, 브랜드가 보여지는 모든 장면을 하나의 결로 설계하는 브랜드 디자인 스튜디오입니다",
@@ -58,6 +57,17 @@
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "브랜드 컨설팅", "description": "브랜드 전략, 브랜드 런칭, 리브랜딩, 브랜드 아이덴티티"}}
     ]
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "작업은 어떻게 진행되나요?", "acceptedAnswer": {"@type": "Answer", "text": "견적을 확인하신 뒤, 비대면 미팅으로 회사와 제품 이야기를 듣습니다. 들은 내용으로 어떤 순서로 무엇을 보여 줄지 정리한 구성안을 먼저 드립니다. 구성안을 확인하신 뒤에 디자인을 시작합니다."}},
+    {"@type": "Question", "name": "무엇을 준비하면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "로고 파일과 제품 사진 같은 기본 자료가 있으면 좋습니다. 지금 쓰고 계신 상세페이지나 소개서를 보내 주셔도 됩니다. 글 초안이나 생각만 있어도 물론 시작할 수 있습니다. 제품 사진이 부족하면 연출컷으로 채우고, 기획이 부족하면 기획부터 함께 시작합니다."}},
+    {"@type": "Question", "name": "수정은 몇 번까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 두 번까지 포함됩니다. 횟수를 넘거나 전체 방향을 바꾸는 수정은, 비용을 먼저 말씀드린 뒤 진행합니다. 전달해 드린 뒤에도 7일 동안은 오탈자와 사실 오류를 무료로 고쳐 드립니다."}}
+  ]
 }
 </script>
 </head>
@@ -82,6 +92,8 @@
       <a href="#about">About Us</a>
       <a href="#work">Work</a>
       <a href="#service">Service</a>
+      <a href="#why-binders">Why Binders</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a class="cta-top" href="#contact">문의하기</a>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
@@ -92,6 +104,8 @@
     <a href="#about"><span>01</span>About Us</a>
     <a href="#work"><span>02</span>Work</a>
     <a href="#service"><span>03</span>Service</a>
+    <a href="#why-binders"><span>04</span>Why Binders</a>
+    <a href="#faq"><span>05</span>FAQ</a>
     <a class="mnav-cta" href="#contact">문의하기</a>
   </div>
 </nav>
@@ -222,81 +236,85 @@
   </div>
 </section>
 
-<!-- ───── 09 문의 ───── -->
-<section class="sec contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="c-left">
-      <p class="label"><span>04</span>시작하기</p>
-      <h2>회사의 소중한 자료들,<br>함께 만들어 나갑니다</h2>
-      <p class="vision">좋은 회사가 서툰 자료로 인해 묻히지 않도록,<br>작은 회사의 이야기도 또렷하게 들리도록 하는 것.<br>그것이 바인더스가 일을 하는 이유입니다.</p>
+<!-- ───── 04 Why Binders ───── -->
+<section class="wy" id="why-binders">
+  <div class="ab-wrap">
+    <div class="ab-meta"><span>(04)&nbsp;&nbsp;Why Binders</span></div>
+    <h2 class="ab-title">Binding Note</h2>
+    <p class="wy-t">고객은 브랜드를 한 번에 기억하지 않습니다.<br>여러 번 마주친 장면이 같은 결일 때 기억합니다.</p>
+    <p class="wy-n"><span class="wy-pc">컬러, 타이포그래피, 버벌 아이덴티티,<br>고객과 시장 등 </span>각 브랜드에 필요한 기준을<br><b>하나의 가이드로 정리합니다.</b></p>
+    <div class="wy-x wy-pc"><p>이 가이드를 우리는 바인딩 노트라고 부릅니다.<br>이후 모든 디자인의 출발점이자,<br>새로운 작업의 기준이 됩니다.</p></div>
+    <div class="wy-x wy-mo"><p>컬러, 타이포그래피, 버벌 아이덴티티,<br>고객과 시장 등을 하나로 정리한 가이드를<br>우리는 바인딩 노트라고 부릅니다.</p><p>이후 모든 디자인의 출발점이자,<br>새로운 작업의 기준이 됩니다.</p></div>
+  </div>
+</section>
 
-      <div class="ask">
-        <h3>처음 연락 주실 때 알려 주세요</h3>
-        <dl>
-          <div><dt>필요한 문서</dt><dd>회사 소개서, 제품 소개서, 카탈로그 등</dd></div>
-          <div><dt>필요한 시기</dt><dd>언제까지 필요하신지 알려 주세요</dd></div>
-          <div><dt>가지고 계신 기존 자료</dt><dd>생각만 있어도,<br class="m-br"> 글 초안이나 기존 자료가 있어도 괜찮아요</dd></div>
-        </dl>
-      </div>
-
-      <div class="person">
-        <p class="pname">정우민<small>Brand Designer</small></p>
-        <p class="pline"><span>이메일</span><a href="mailto:jeong150702@gmail.com" id="mailLink">jeong150702@gmail.com</a><button type="button" class="copy" id="copyMail">복사</button></p>
-        <p class="pline"><span>전화</span><a href="tel:01089143165">010-8914-3165</a></p>
-      </div>
+<!-- ───── 05 FAQ ───── -->
+<section class="qa" id="faq">
+  <div class="ab-wrap">
+    <div class="ab-meta"><span>(05)&nbsp;&nbsp;FAQ</span></div>
+    <h2 class="ab-title">Before We Start</h2>
+    <div class="qa-l">
+      <details name="faq" open><summary><h3>작업은 어떻게 진행되나요?</h3><i aria-hidden="true"></i></summary><div class="qa-x"><p>견적을 확인하신 뒤, <br class="mb">비대면 미팅으로 회사와 제품 이야기를 듣습니다.<br>들은 내용으로 어떤 순서로 무엇을 보여 줄지 <br class="mb">정리한 구성안을 먼저 드립니다.<br>구성안을 확인하신 뒤에 디자인을 시작합니다.</p></div></details>
+      <details name="faq"><summary><h3>무엇을 준비하면 되나요?</h3><i aria-hidden="true"></i></summary><div class="qa-x"><p>로고 파일과 제품 사진 같은 <br class="mb">기본 자료가 있으면 좋습니다.<br>지금 쓰고 계신 상세페이지나 소개서를 <br class="mb">보내 주셔도 됩니다.</p><p>글 초안이나 생각만 있어도 <br class="mb">물론 시작할 수 있습니다.<br>제품 사진이 부족하면 연출컷으로 채우고,<br>기획이 부족하면 기획부터 함께 시작합니다.</p></div></details>
+      <details name="faq"><summary><h3>수정은 몇 번까지 되나요?</h3><i aria-hidden="true"></i></summary><div class="qa-x"><p>보통 두 번까지 포함됩니다.<br>횟수를 넘거나 전체 방향을 바꾸는 수정은, <br class="mb">비용을 먼저 말씀드린 뒤 진행합니다.<br>전달해 드린 뒤에도 7일 동안은 <br class="mb">오탈자와 사실 오류를 무료로 고쳐 드립니다.</p></div></details>
     </div>
+  </div>
+</section>
 
-    <form class="form" id="inquiry" novalidate>
-      <h3>문의 남기기</h3>
-      <p class="form-lead">남겨 주신 내용을 확인한 뒤 메일이나 전화로 답변드립니다.</p>
+<!-- ───── 06 Contact ───── -->
+<section class="co" id="contact">
+  <div class="ab-wrap">
+    <div class="ab-meta"><span>(06)&nbsp;&nbsp;Contact</span></div>
+    <h2 class="ab-title">Let’s Start</h2>
+    <p class="co-n">좋은 브랜드가<br><b>묻히지 않도록</b></p>
+    <p class="co-t">아래에 남겨 주시면 내용을 확인한 뒤,<br>견적과 일정을 메일이나 전화로 알려 드립니다.</p>
 
-      <div class="fld">
-        <label for="f-name">회사명 · 성함</label>
-        <input id="f-name" name="name" type="text" autocomplete="organization" placeholder="예: 바인더스 정우민" required>
-      </div>
-      <div class="fld">
-        <label for="f-contact">이메일 또는 전화</label>
-        <input id="f-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="답변받으실 연락처" required>
-      </div>
-
-      <fieldset class="fld">
-        <legend>필요한 자료 <span>선택</span></legend>
-        <div class="opts">
-          <label><input type="checkbox" name="docs" value="회사 소개서"><span>회사 소개서</span></label>
-          <label><input type="checkbox" name="docs" value="제품 소개서"><span>제품 소개서</span></label>
-          <label><input type="checkbox" name="docs" value="제품 카탈로그"><span>제품 카탈로그</span></label>
-          <label><input type="checkbox" name="docs" value="상세페이지"><span>상세페이지</span></label>
+    <form class="co-f" id="inquiry" novalidate>
+      <fieldset class="co-pick">
+        <legend>필요한 작업을 모두 골라 주세요</legend>
+        <div class="co-w">
           <label><input type="checkbox" name="docs" value="연출컷"><span>연출컷</span></label>
-          <label><input type="checkbox" name="docs" value="그 밖의 자료"><span>그 밖의 자료</span></label>
+          <label><input type="checkbox" name="docs" value="모델컷"><span>모델컷</span></label>
+          <label><input type="checkbox" name="docs" value="영상"><span>영상</span></label>
+          <label><input type="checkbox" name="docs" value="상세페이지"><span>상세페이지</span></label>
+          <label><input type="checkbox" name="docs" value="배너"><span>배너</span></label>
+          <label><input type="checkbox" name="docs" value="랜딩페이지"><span>랜딩페이지</span></label>
+          <i class="co-br" aria-hidden="true"></i>
+          <label><input type="checkbox" name="docs" value="회사소개서"><span>회사소개서</span></label>
+          <label><input type="checkbox" name="docs" value="제품소개서"><span>제품소개서</span></label>
+          <label><input type="checkbox" name="docs" value="제안서"><span>제안서</span></label>
+          <label><input type="checkbox" name="docs" value="카탈로그"><span>카탈로그</span></label>
+          <label><input type="checkbox" name="docs" value="기타"><span>기타</span></label>
         </div>
       </fieldset>
-
-      <div class="fld">
-        <label for="f-msg">문의 내용</label>
-        <textarea id="f-msg" name="message" rows="4" placeholder="필요한 시기나 가지고 계신 자료를 함께 적어 주시면 상담이 빨라집니다" required></textarea>
+      <div class="co-two">
+        <div class="co-i"><label for="f-name">회사명 / 성함</label><input id="f-name" name="name" type="text" autocomplete="organization" placeholder="예: 바인더스 홍길동" required></div>
+        <div class="co-i"><label for="f-contact">이메일 또는 전화</label><input id="f-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="답변받으실 연락처" required></div>
       </div>
-
+      <div class="co-i"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="message" rows="3" placeholder="필요한 날짜와 가지고 계신 자료를 적어 주세요" required></textarea></div>
       <div class="hp" aria-hidden="true"><label>비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-      <label class="agree">
-        <input id="f-agree" type="checkbox" name="agree" required>
-        <span>개인정보 수집·이용에 동의합니다. 입력하신 정보는 문의 답변에만 사용하며, 문의 처리가 끝나면 지체 없이 파기합니다.</span>
-      </label>
-
-      <button class="btn btn-send" type="submit" id="submitBtn"><span>문의 보내기</span><span aria-hidden="true">→</span></button>
+      <div class="co-end">
+        <label class="co-a"><input id="f-agree" type="checkbox" name="agree" required><span>개인정보 수집과 이용에 동의합니다.<br>입력하신 정보는 문의 답변에만 사용하며, <br class="mb">문의 처리가 끝나면 지체 없이 파기합니다.</span></label>
+        <button class="co-b" type="submit" id="submitBtn">문의 보내기</button>
+      </div>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
+
+    <div class="co-d">
+      <div class="co-l">
+        <p><a href="mailto:jeong150702@gmail.com" id="mailLink">jeong150702@gmail.com</a><button type="button" class="co-c" id="copyMail">복사</button></p>
+        <p><a href="tel:01089143165">010-8914-3165</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
+<footer class="fo">
+  <div class="ab-wrap fo-in">
     <span class="wm wm-w" role="img" aria-label="Binders"><i style="letter-spacing:-.0239em">B</i><i style="letter-spacing:-.0593em">I</i><i style="letter-spacing:-.0601em">N</i><i style="letter-spacing:-.0523em">D</i><i style="letter-spacing:-.0167em">E</i><i style="letter-spacing:-.025em">R</i><i style="letter-spacing:0">S</i></span>
-    <p>정우민 · Brand Designer<br><a href="mailto:jeong150702@gmail.com">jeong150702@gmail.com</a> · <a href="tel:01089143165">010-8914-3165</a></p>
-    <p class="copy">© 2026 Binders<br>BIND YOUR COMPANY</p>
-    <p class="kw">디자인 에이전시 바인더스 / 회사소개서 제작 / 상세페이지 디자인 / 디자인 외주</p>
+    <p>© 2026 Binders</p>
   </div>
 </footer>
 
@@ -316,6 +334,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="intro.js?v=12"></script>
-<script src="main.js?v=37"></script>
+<script src="main.js?v=38"></script>
 </body>
 </html>
