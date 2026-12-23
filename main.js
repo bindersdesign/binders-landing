@@ -180,14 +180,6 @@ document.addEventListener('keydown', e => {
   }
 })();
 
-/* 메일 주소 복사 */
-$('#copyMail').addEventListener('click', async e => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(INQUIRY_TO); b.textContent = '복사됨'; }
-  catch { const r = document.createRange(); r.selectNode($('#mailLink')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = '선택됨'; }
-  setTimeout(() => b.textContent = '복사', 1800);
-});
-
 /* ───────── 문의 폼 ───────── */
 const form = $('#inquiry'), statusEl = $('#formStatus'), btn = $('#submitBtn');
 const setStatus = (m, k) => { statusEl.textContent = m; statusEl.className = 'form-status ' + (k || ''); };
