@@ -959,3 +959,10 @@ body.lb-open{overflow:hidden}
 /* 동의 문구 안 처리방침 링크 */
 .co .co-a a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
 .co .co-a .nw{white-space:nowrap}
+
+/* 첫 화면 글자 자리 (2026-12-23): 휴대폰은 실제 보이는 높이(--vis, intro.js)에 맞춤. 문장은 메뉴와 아래 글자의 가운데 */
+@media (max-width:720px){
+  .hero.hx{--st:max(600px,var(--vis,100svh))}
+  .hx-chaos,.hx-stage{top:61px;height:calc(var(--st) - 100px)}
+  .hx-corner{bottom:calc(100% - var(--st) + 22px)}
+}

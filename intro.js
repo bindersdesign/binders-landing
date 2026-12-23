@@ -14,6 +14,10 @@
     let vw = innerWidth, vh = 0;
     const grow = () => { if (innerWidth !== vw) { vw = innerWidth; vh = 0; } if (innerHeight > vh) { vh = innerHeight; hero.style.setProperty('--vh', vh + 'px'); } };
     grow(); addEventListener('resize', grow);
+    // 글자 자리는 맨 위에 있을 때 실제로 보이는 높이에 맞춘다(스크롤 중에는 바꾸지 않아 흔들리지 않음)
+    let vis = 0;
+    const place = () => { if (scrollY > 2 || (window.visualViewport && visualViewport.scale > 1.01)) return; if (innerHeight !== vis) { vis = innerHeight; hero.style.setProperty('--vis', vis + 'px'); } };
+    place(); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
   }
 
   const cols = mobile ? 6 : 12;
@@ -76,7 +80,7 @@
     });
     if (now - lastFx > 75) {
       lastFx = now;
-      const top = hr().top;
+      const top = barsBox.getBoundingClientRect().top;
       bars.forEach(b => {
         if (Math.random() < 0.45) {
           const r = rows[(Math.random() * rows.length) | 0].row.getBoundingClientRect();
