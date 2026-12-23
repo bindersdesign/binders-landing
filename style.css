@@ -753,3 +753,35 @@ body.lb-open{overflow:hidden}
   .ab-body{grid-column:2;grid-row:2;align-self:end;padding-top:0;margin-bottom:-8px;letter-spacing:-.04em}
 }
 @media (min-width:721px) and (max-width:900px){.ab-body{font-size:clamp(14.5px,2vw,17px)}}
+/* We Create: 글자만 반응, 이미지는 한 장 고정 (2026-12-23) */
+.sv{background:#fff;color:#1A1A1A;padding:clamp(72px,9.9vw,142px) 0 clamp(80px,8.6vw,124px);letter-spacing:-.04em}
+.sv-g{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,4.17vw,60px);margin-top:clamp(48px,4.6vw,66px)}
+.sv-a{display:flex;flex-direction:column}
+.sv-a .ab-title{margin-top:-.15em;white-space:nowrap}
+.sv-l{list-style:none;margin:clamp(40px,4.4vw,64px) 0 0;padding:0;flex:1;display:flex;flex-direction:column}
+.sv-l li{flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #DEDEDE;cursor:default}
+.sv-l li:last-child{border-bottom:1px solid #DEDEDE}
+.sv-l h3{display:flex;align-items:baseline;gap:14px;margin:0;font-weight:300;color:#1A1A1A;transition:color .25s}
+.sv-l h3 b{font-family:"Mona Sans",sans-serif;font-weight:300;font-size:clamp(34px,3.35vw,48px);line-height:1.1;letter-spacing:-.035em}
+.sv-l h3 span{font-size:clamp(16px,1.4vw,20px);font-weight:500}
+.sv-l p{margin:8px 0 0;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#737373;transition:color .25s}
+.sv-l .d{font-style:normal;margin:0 .13em}
+.sv-p{position:relative;aspect-ratio:1090/1500;overflow:hidden}
+.sv-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:hover) and (min-width:721px){
+  .sv-l:hover li:not(:hover) h3,.sv-l:hover li:not(:hover) p{color:#B0B0B0}
+  .sv-l li:hover p{color:#1A1A1A}
+}
+@media (max-width:720px){
+  .sv-g{display:block;margin-top:36px}
+  .sv-a .ab-title{margin-top:0}
+  .sv-l{margin-top:32px;display:block}
+  .sv-l li{display:block;padding:20px 0}
+  .sv-l h3{gap:10px}.sv-l h3 b{font-size:28px}.sv-l h3 span{font-size:15px}
+  .sv-l p{margin-top:6px;font-size:14px}
+  .sv-p{margin-top:32px;aspect-ratio:4/5}
+}
+
+/* Work 분야 제목: 대문자, PC 400 / 휴대폰 500 (2026-12-23) */
+.sw-head h3{font-weight:400;text-transform:uppercase;letter-spacing:-.02em}
+@media (max-width:720px){.sw-head h3{font-weight:500}}
