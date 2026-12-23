@@ -923,8 +923,36 @@ body.lb-open{overflow:hidden}
   .co .co-b{width:200px;height:60px;font-size:17px}
   .co .co-l{font-size:clamp(24px,2.09vw,30px);justify-content:flex-start;gap:16px 56px;margin-top:0}
 }@media (min-width:721px){.co .co-f{max-width:780px}.co .co-d{margin-top:clamp(56px,5.6vw,80px);padding-top:clamp(32px,2.8vw,40px)}}
-@media (max-width:720px){.co .co-f{margin-top:52px}.co .co-w{gap:0 22px;margin-top:16px}.co .co-w label{margin-bottom:6px}.co .co-w span{font-size:min(24px,6.2vw)}.co .co-two{gap:28px;margin-top:36px}.co .co-two+.co-i{margin-top:28px}.co .co-i input,.co .co-i textarea{padding:10px 0 13px}.co .co-i textarea{min-height:92px}.co .co-b{height:56px;margin-top:26px}.co .co-d{margin-top:24px;padding-top:28px}.co .co-l{margin-top:0;font-size:min(24px,6.2vw)}}
+@media (max-width:720px){.co .co-f{margin-top:52px}.co .co-w{gap:0 22px;margin-top:16px}.co .co-w label{margin-bottom:6px}.co .co-w span{font-size:min(24px,6.2vw)}.co .co-two{gap:28px;margin-top:36px}.co .co-two+.co-i{margin-top:28px}.co .co-i input,.co .co-i textarea{padding:10px 0 13px}.co .co-i textarea{min-height:92px}.co .co-b{height:56px;margin-top:26px}.co .co-d{margin-top:24px;padding-top:28px}.co .co-l{margin-top:0;font-size:20px}}
 /* 큰 문장과 본문 간격은 Why Binders와 같게 */
 .co .co-n{color:#949494}
 @media (min-width:721px){.co .co-t{margin-top:clamp(46px,5vw,71px)}.co .co-f{margin-top:clamp(48px,4.4vw,64px)}}
 @media (max-width:720px){.co .co-t{margin-top:41px}.co .co-f{margin-top:44px}}
+
+/* ───── 푸터 ───── */
+.fo{background:#1A1A1A;color:#fff;padding:0 0 clamp(30px,2.8vw,40px);font-size:14px;letter-spacing:-.04em}
+.fo a{color:inherit;transition:color .25s}
+.fo a:hover{color:#F42F1C}
+.fo .ab-wrap{display:block}
+.fo-m{display:flex;flex-wrap:wrap;gap:10px 36px;font-family:"Mona Sans",sans-serif;font-size:17px;font-weight:400;line-height:1.4;letter-spacing:-.02em}
+.fo-w{display:block;line-height:0}
+.fo-b{display:flex;justify-content:space-between;align-items:baseline;gap:20px;line-height:1.6}
+.fo-b p{margin:0;font-size:14px;color:#8C8C8C}
+.fo-b a{font-size:15px;font-weight:600}
+.fo-big .ab-wrap{container-type:inline-size}
+.fo-big .fo-w{margin-top:clamp(30px,2.8vw,40px);white-space:nowrap}
+.fo-big .wm-w{font-size:24.2cqw;line-height:.72;margin-left:-.075em}
+.fo-big .fo-b{margin-top:clamp(28px,2.8vw,40px)}
+@media (max-width:720px){
+  .fo-m{font-size:15px;justify-content:space-between;gap:8px 12px}
+  .fo-b p{font-size:14px}.fo-b a{font-size:14px}
+  body{padding-bottom:0}
+}
+/* 사업자 정보: PC는 왼쪽(처리방침은 오른쪽), 휴대폰은 처리방침을 바로 아래 왼쪽에 */
+.fo-b .fo-c{display:flex;flex-wrap:wrap;gap:2px 20px}
+.fo-c span{white-space:nowrap}
+@media (max-width:720px){
+  .fo-b{display:block}
+  .fo-b .fo-c{gap:2px 14px}
+  .fo-b a{display:inline-block;margin-top:10px}
+}
