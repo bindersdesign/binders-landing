@@ -956,3 +956,6 @@ body.lb-open{overflow:hidden}
   .fo-b .fo-c{gap:2px 14px}
   .fo-b a{display:inline-block;margin-top:10px}
 }
+/* 동의 문구 안 처리방침 링크 */
+.co .co-a a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+.co .co-a .nw{white-space:nowrap}
