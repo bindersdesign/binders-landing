@@ -11,17 +11,17 @@ const INQUIRY_TO    = 'jeong150702@gmail.com';
 const WORKS = [
   { id:'gyeoldeung', name:'결등', desc:'조명 제조 · 회사 소개서',
     pages:['표지','한눈에 보기','제품군','제조 역량','납품 실적','인증과 품질','진행 과정과 문의'] },
-  { id:'hanol', name:'한올 스튜디오', desc:'촬영 스튜디오 · 회사 소개서',
+  { id:'hanol', name:'한올 스튜디오', view:'HANOL STUDIO · 촬영 스튜디오', desc:'촬영 스튜디오 · 회사 소개서',
     pages:['표지','한올은','무엇을 찍나요','공간과 장비','작업 사례','진행 방식','촬영 문의'] },
-  { id:'mondic', name:'몬딕', desc:'향기 브랜드 · 제품 카탈로그',
+  { id:'mondic', name:'몬딕', view:'MONDIC · 향기 브랜드', desc:'향기 브랜드 · 제품 카탈로그',
     pages:['표지','브랜드','라인업','향 도감','제안 향','품질과 공간','입점 제안'] },
-  { id:'dodam', name:'도담', desc:'반려견 간식 · 협찬 제안서',
-    pages:['표지','도담 이야기','대표 간식','함께하고 싶은 분','보내 드리는 것','나누는 방식','천천히 함께해요'] },
-  { id:'onsae', name:'온새', desc:'스킨케어 · 영문 회사 소개서',
-    pages:['표지','브랜드 소개','대표 제품','제품 구성','만드는 과정','근거와 협업','문의'] }
+  { id:'dodam', name:'도담', view:'DODAM · 반려견 간식', desc:'반려견 간식 · 협찬 제안서',
+    pages:['표지','도담 이야기','도담 세 친구','함께하고 싶은 분','보내 드리는 것','나누는 방식','천천히 함께해요'] },
+  { id:'onsae', name:'온새', view:'ONSAE · 스킨케어', desc:'스킨케어 · 영문 회사 소개서',
+    pages:['표지','브랜드 소개','대표 제품','성분과 제형','사용 결과','캠페인 이미지','파트너 제안'] }
 ];
 WORKS.push({ id:'before-after', name:'비포 / 애프터', desc:'같은 내용, 다른 인상', note:'', pages:['3쌍 비교'], hidden:true });
-const img = (id, i) => id === 'before-after' ? 'assets/work/before-after.jpg' : `assets/work/${id}-${i + 1}.jpg`;
+const img = (id, i) => id === 'before-after' ? 'assets/work/before-after.jpg' : `assets/work/${id}-${i + 1}.jpg?v=2`;
 const $ = (s, r = document) => r.querySelector(s);
 
 /* 표지 아래 흐르는 띠: 브랜드별 표지 + 안쪽 장 */
@@ -59,8 +59,8 @@ const $ = (s, r = document) => r.querySelector(s);
 
 /* 작업물 카드 */
 (() => {
-  // 소개서 4종 (도담 / 비포 애프터는 카드에서 뺌, 띠와 표지 줄에는 그대로)
-  $('#works').innerHTML = WORKS.filter(W => !W.hidden && W.id !== 'dodam').map((W, i) => `
+  // 소개서 4종: 온새 / 한올 / 몬딕 / 도담 순서 (결등은 카드에서 뺌, 2026-12-24)
+  $('#works').innerHTML = ['onsae', 'hanol', 'mondic', 'dodam'].map(id => WORKS.find(W => W.id === id)).map((W, i) => `
     <button type="button" class="work reveal" data-open="${W.id}" data-page="0">
       <span class="shot"><img src="${img(W.id, 0)}" alt="${W.name} ${W.desc} 디자인 표지" loading="lazy"></span>
       <span class="meta"><h3>${W.name}</h3><p>${W.desc.replace(' · ', ' / ')}</p></span>
@@ -76,66 +76,6 @@ const $ = (s, r = document) => r.querySelector(s);
     btn.textContent = open ? 'View Less' : 'View More';
     btn.setAttribute('aria-label', open ? '연출컷 접기' : '연출컷 더 보기');
     if (!open) { const top = pv.closest('.sw-cat') || pv; window.scrollTo({ top: top.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
-  });
-})();
-
-/* ───────── 라이트박스 ───────── */
-const lb = $('#lb'), lbImg = $('#lbImg'), lbName = $('#lbName'), lbCount = $('#lbCount'), lbThumbs = $('#lbThumbs');
-let cur = null, idx = 0, lastFocus = null;
-
-function lbShow(i){
-  const n = cur.pages.length;
-  idx = (i + n) % n;
-  lbImg.src = img(cur.id, idx);
-  lbImg.alt = `${cur.name} ${idx + 1}쪽 ${cur.pages[idx]}`;
-  lbName.textContent = `${cur.name} · ${cur.desc} · ${cur.pages[idx]}`;
-  lbCount.textContent = `${idx + 1} / ${n}`;
-  [...lbThumbs.children].forEach((b, k) => k === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-  const t = lbThumbs.children[idx]; if (t) t.scrollIntoView({ inline: 'center', block: 'nearest' });
-  // 다음 장 미리 불러오기
-  new Image().src = img(cur.id, (idx + 1) % n);
-}
-function lbOpen(id, page){
-  cur = WORKS.find(w => w.id === id); if (!cur) return;
-  lastFocus = document.activeElement;
-  lbThumbs.innerHTML = cur.pages.map((p, k) => `<button type="button" aria-label="${k + 1}쪽 ${p}"><img src="${img(cur.id, k)}" alt=""></button>`).join('');
-  [...lbThumbs.children].forEach((b, k) => b.addEventListener('click', () => lbShow(k)));
-  lbThumbs.style.display = cur.pages.length > 1 ? '' : 'none';
-  document.querySelectorAll('.lb-nav').forEach(b => b.style.visibility = cur.pages.length > 1 ? '' : 'hidden');
-  lb.hidden = false; document.body.classList.add('lb-open');
-  lbShow(+page || 0);
-  $('#lbClose').focus();
-}
-function lbClose(){
-  lb.hidden = true; document.body.classList.remove('lb-open');
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-open]');
-  if (b) lbOpen(b.dataset.open, b.dataset.page);
-});
-$('#lbClose').addEventListener('click', lbClose);
-$('#lbPrev').addEventListener('click', () => lbShow(idx - 1));
-$('#lbNext').addEventListener('click', () => lbShow(idx + 1));
-lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) lbClose(); });
-document.addEventListener('keydown', e => {
-  if (lb.hidden) return;
-  if (e.key === 'Escape') lbClose();
-  if (e.key === 'ArrowLeft') lbShow(idx - 1);
-  if (e.key === 'ArrowRight') lbShow(idx + 1);
-  if (e.key === 'Tab') { // 포커스 가두기
-    const f = [...lb.querySelectorAll('button')]; const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-(() => {
-  let x0 = null;
-  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) lbShow(idx + (dx < 0 ? 1 : -1));
   });
 })();
 
@@ -259,13 +199,13 @@ form.addEventListener('submit', async e => {
   matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
 
-/* 상세페이지 전체 보기 */
+/* 상세페이지 / 소개서 전체 보기 (같은 창) */
 (function(){
   const v=document.getElementById('dpv'); if(!v) return;
   const pg=document.getElementById('dpvPg'), nm=document.getElementById('dpvName'), box=document.getElementById('dpvIn');
   let last=null, io=null;
   /* data-hs(조각 높이)가 있으면 detail-이름-01.jpg부터 이어 붙여 끝까지 보여 준다. 없으면 이미지 한 장 */
-  function clear(){ if(io) io.disconnect(); io=null; pg.replaceChildren(); }
+  function clear(){ if(io) io.disconnect(); io=null; pg.replaceChildren(); pg.classList.remove('deck'); }
   function fill(b){
     clear();
     const hs=(b.dataset.hs||'').split(',').filter(Boolean), alt=b.getAttribute('aria-label');
@@ -277,10 +217,17 @@ form.addEventListener('submit', async e => {
       pg.append(im); if(i<2) im.src=im.dataset.src; else io.observe(im);
     });
   }
-  document.querySelectorAll('.dp-open').forEach(b=>b.addEventListener('click',()=>{
-    last=b; nm.textContent=b.dataset.name;
-    v.hidden=false; fill(b); box.scrollTop=0; document.documentElement.style.overflow='hidden'; document.getElementById('dpvClose').focus();
-  }));
+  /* 소개서: 가로 7쪽을 위에서 아래로 */
+  function fillDeck(W){
+    clear(); pg.classList.add('deck');
+    W.pages.forEach((p,i)=>{ const im=new Image(1600,900); im.alt=W.name+' '+(i+1)+'쪽 '+p; im.decoding='async'; im.src=img(W.id,i); pg.append(im); });
+  }
+  function open(b,name,label,draw){
+    last=b; nm.textContent=name; v.setAttribute('aria-label',label);
+    v.hidden=false; draw(); box.scrollTop=0; document.documentElement.style.overflow='hidden'; document.getElementById('dpvClose').focus();
+  }
+  document.querySelectorAll('.dp-open').forEach(b=>b.addEventListener('click',()=>open(b,b.dataset.name,'상세페이지 보기',()=>fill(b))));
+  document.querySelectorAll('#works [data-open]').forEach(b=>{ const W=WORKS.find(w=>w.id===b.dataset.open); b.addEventListener('click',()=>open(b,W.view,'소개서 보기',()=>fillDeck(W))); });
   function close(){ v.hidden=true; clear(); document.documentElement.style.overflow=''; if(last) last.focus(); }
   document.getElementById('dpvClose').addEventListener('click',close);
   v.addEventListener('click',e=>{ if(e.target===v||e.target===box) close(); });
